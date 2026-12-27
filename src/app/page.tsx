@@ -42,7 +42,7 @@ export default async function HomePage() {
 
       <footer className="border-t py-8 px-6" style={{ borderColor: "var(--border)" }}>
         <div className="mx-auto flex max-w-6xl items-center justify-between text-xs opacity-70">
-          <span>© {new Date().getFullYear()} Sociner (sociner.com)</span>
+          <span>© 2026 Sociner (sociner.com)</span>
           <div className="flex gap-4">
             {(footerMenu?.items ?? []).map((item) => (
               <Link key={item.id} href={item.href} className="hover:underline">

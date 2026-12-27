@@ -16,7 +16,7 @@ export default async function AdminFinancePage() {
       txHash: "0xabc1234567890def1234567890abcdef1234567890abcdef1234567890abcdef",
       status: "CONFIRMED",
       escrowState: "LOCKED",
-      createdAt: new Date().toISOString(),
+      createdAt: "2026-12-27T12:00:00.000Z",
     },
     {
       id: "demo-tx-2",
@@ -29,7 +29,7 @@ export default async function AdminFinancePage() {
       txHash: "0xdef9876543210fed9876543210fedcba9876543210fedcba9876543210fedcba",
       status: "CONFIRMED",
       escrowState: "DISPUTED",
-      createdAt: new Date().toISOString(),
+      createdAt: "2026-12-27T11:30:00.000Z",
     },
   ];
 
