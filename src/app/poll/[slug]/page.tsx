@@ -1,10 +1,11 @@
+import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { polls } from "@/db/schema";
 import { PollClient } from "./PollClient";
 
-export default async function ShareablePollPage({
+async function PollContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -51,5 +52,17 @@ export default async function ShareablePollPage({
       initialOptions={pollData.options}
       alreadyVotedOptionId={alreadyVotedOptionId}
     />
+  );
+}
+
+export default function ShareablePollPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="p-12 text-center text-sm opacity-70">Loading poll...</div>}>
+      <PollContent params={params} />
+    </Suspense>
   );
 }

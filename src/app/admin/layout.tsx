@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   LayoutDashboard,
@@ -7,48 +8,57 @@ import {
   ShieldAlert,
   ArrowLeft,
   UserCheck,
+  Coins,
 } from "lucide-react";
 import { getAdminSession } from "@/modules/admin-control/auth";
 import { stopImpersonationAction } from "@/modules/admin-control/actions";
 
-export default async function AdminLayout({
+async function ImpersonationBanner() {
+  const session = await getAdminSession();
+  if (!session.impersonatedUserId) return null;
+
+  return (
+    <div className="flex items-center justify-between bg-amber-500 px-6 py-2 text-xs font-bold text-zinc-950">
+      <div className="flex items-center gap-2">
+        <UserCheck className="h-4 w-4" />
+        IMPERSONATING USER: @{session.impersonatedUsername ?? session.impersonatedUserId}
+      </div>
+      <form
+        action={async () => {
+          "use server";
+          await stopImpersonationAction();
+        }}
+      >
+        <button
+          type="submit"
+          className="rounded bg-zinc-950 px-3 py-1 text-xs font-semibold text-amber-400 hover:bg-zinc-900"
+        >
+          Exit Impersonation
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getAdminSession();
-
   const navItems = [
     { href: "/admin", label: "Overview", icon: LayoutDashboard },
     { href: "/admin/appearance", label: "Appearance", icon: Palette },
     { href: "/admin/studio", label: "Visual Studio", icon: Blocks },
     { href: "/admin/engine", label: "Engine & Rules", icon: Cpu },
+    { href: "/admin/finance", label: "Escrow & Finance", icon: Coins },
     { href: "/admin/ops", label: "God-Mode Ops", icon: ShieldAlert },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
-      {session.impersonatedUserId && (
-        <div className="flex items-center justify-between bg-amber-500 px-6 py-2 text-xs font-bold text-zinc-950">
-          <div className="flex items-center gap-2">
-            <UserCheck className="h-4 w-4" />
-            IMPERSONATING USER: @{session.impersonatedUsername ?? session.impersonatedUserId}
-          </div>
-          <form
-            action={async () => {
-              "use server";
-              await stopImpersonationAction();
-            }}
-          >
-            <button
-              type="submit"
-              className="rounded bg-zinc-950 px-3 py-1 text-xs font-semibold text-amber-400 hover:bg-zinc-900"
-            >
-              Exit Impersonation
-            </button>
-          </form>
-        </div>
-      )}
+      <Suspense fallback={null}>
+        <ImpersonationBanner />
+      </Suspense>
 
       <div className="flex flex-1">
         <aside className="w-64 shrink-0 border-r border-zinc-800 bg-zinc-900/50 p-5 flex flex-col justify-between">
