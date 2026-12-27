@@ -1,0 +1,60 @@
+npm notice run npx
+npm notice run 'create-next-app' /tmp/sociner-init --typescript --tailwind --eslint --app --src-dir --import-alias @/* --use-npm --yes
+Creating a new Next.js app in /tmp/sociner-init.
+
+Using npm.
+
+Initializing project with template: app-tw 
+
+
+Installing dependencies:
+- next
+- react
+- react-dom
+
+Installing devDependencies:
+- @tailwindcss/turbopack
+- @types/node
+- @types/react
+- @types/react-dom
+- eslint
+- eslint-config-next
+- tailwindcss
+- typescript
+
+npm warn ERESOLVE overriding peer dependency
+npm warn ERESOLVE overriding peer dependency
+npm warn ERESOLVE overriding peer dependency
+
+added 350 packages, and audited 351 packages in 49s
+
+137 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'next' typegen
+Generating route types...
+✓ Types generated successfully
+
+Initialized a git repository.
+
+Success! Created sociner-init at /tmp/sociner-init
+Inside that directory, you can run several commands:
+
+  npm run dev
+    Starts the development server.
+
+  npm run build
+    Builds the app for production.
+
+  npm start
+    Runs the built app in production mode.
+
+We suggest that you begin by typing:
+
+  cd /tmp/sociner-init
+  npm run dev
+
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead

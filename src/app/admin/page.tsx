@@ -1,0 +1,63 @@
+import Link from "next/link";
+import { Palette, Blocks, Cpu, ShieldAlert, ArrowRight } from "lucide-react";
+import { getPlatformConfig } from "@/modules/config-engine/loader";
+
+export default async function AdminOverviewPage() {
+  const config = await getPlatformConfig();
+
+  const cards = [
+    {
+      title: "Live Appearance & Menus",
+      desc: `Active Preset: ${config.tokens.name} (${config.tokens.cardStyle} cards, ${config.tokens.borderRadius} radius)`,
+      href: "/admin/appearance",
+      icon: Palette,
+    },
+    {
+      title: "Visual Page Studio",
+      desc: "Drag-and-drop Puck builder for /, /p/[slug], and custom landing pages.",
+      href: "/admin/studio",
+      icon: Blocks,
+    },
+    {
+      title: "Engine, Categories & Crypto",
+      desc: `${config.categories.length} categories, ${config.networks.length} crypto networks, ${config.flags.length} feature flags.`,
+      href: "/admin/engine",
+      icon: Cpu,
+    },
+    {
+      title: "God-Mode Operations",
+      desc: "RBAC Matrix, Telegram Webhook Alerts, Wallet Blacklist, Audit Logs, Cache Purge.",
+      href: "/admin/ops",
+      icon: ShieldAlert,
+    },
+  ];
+
+  return (
+    <div className="max-w-5xl space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">Super Admin Control Center</h1>
+        <p className="mt-2 text-sm text-zinc-400">
+          Every change here is persisted to PostgreSQL, logged to <code>audit_logs</code>, and
+          propagated globally in milliseconds via <code>revalidateTag</code>.
+        </p>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {cards.map((c) => (
+          <Link
+            key={c.href}
+            href={c.href}
+            className="group rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 transition hover:border-indigo-500/60 hover:bg-zinc-900"
+          >
+            <div className="flex items-center justify-between">
+              <c.icon className="h-6 w-6 text-indigo-400" />
+              <ArrowRight className="h-4 w-4 text-zinc-500 transition group-hover:translate-x-1 group-hover:text-white" />
+            </div>
+            <h2 className="mt-4 text-lg font-semibold text-white">{c.title}</h2>
+            <p className="mt-1.5 text-sm text-zinc-400">{c.desc}</p>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
