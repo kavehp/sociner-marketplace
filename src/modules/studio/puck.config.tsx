@@ -12,6 +12,13 @@ type HeroProps = {
   primaryCtaHref: string;
   secondaryCtaLabel: string;
   secondaryCtaHref: string;
+  imageUrl: string;
+  imageAlt: string;
+  imagePosition: "right" | "left" | "background" | "top";
+  imageFit: "cover" | "contain";
+  mobileAlignment: "center" | "left";
+  desktopAlignment: "center" | "left";
+  paddingY: "compact" | "normal" | "spacious";
 };
 
 type ActiveContestsGridProps = {
@@ -73,6 +80,51 @@ export const puckConfig: Config<SocinerPuckProps> = {
         primaryCtaHref: { type: "text" },
         secondaryCtaLabel: { type: "text" },
         secondaryCtaHref: { type: "text" },
+        imageUrl: { type: "text", label: "Hero Image URL" },
+        imageAlt: { type: "text", label: "Image Alt Text" },
+        imagePosition: {
+          type: "select",
+          label: "Image Position (Responsive)",
+          options: [
+            { label: "Right (Split Desktop / Top Mobile)", value: "right" },
+            { label: "Left (Split Desktop / Top Mobile)", value: "left" },
+            { label: "Top (Stacked)", value: "top" },
+            { label: "Full Background", value: "background" },
+          ],
+        },
+        imageFit: {
+          type: "select",
+          label: "Image Fit",
+          options: [
+            { label: "Cover", value: "cover" },
+            { label: "Contain", value: "contain" },
+          ],
+        },
+        mobileAlignment: {
+          type: "select",
+          label: "Mobile Text Alignment",
+          options: [
+            { label: "Center", value: "center" },
+            { label: "Left", value: "left" },
+          ],
+        },
+        desktopAlignment: {
+          type: "select",
+          label: "Desktop Text Alignment",
+          options: [
+            { label: "Center", value: "center" },
+            { label: "Left", value: "left" },
+          ],
+        },
+        paddingY: {
+          type: "select",
+          label: "Vertical Padding",
+          options: [
+            { label: "Compact", value: "compact" },
+            { label: "Normal", value: "normal" },
+            { label: "Spacious", value: "spacious" },
+          ],
+        },
       },
       defaultProps: {
         badge: "100% ON-CHAIN & CEX ESCROW",
@@ -83,6 +135,13 @@ export const puckConfig: Config<SocinerPuckProps> = {
         primaryCtaHref: "/admin/studio",
         secondaryCtaLabel: "Explore Active Pools",
         secondaryCtaHref: "#contests",
+        imageUrl: "",
+        imageAlt: "Sociner Hero Preview",
+        imagePosition: "right",
+        imageFit: "cover",
+        mobileAlignment: "center",
+        desktopAlignment: "center",
+        paddingY: "normal",
       },
       render: ({
         badge,
@@ -92,50 +151,126 @@ export const puckConfig: Config<SocinerPuckProps> = {
         primaryCtaHref,
         secondaryCtaLabel,
         secondaryCtaHref,
-      }) => (
-        <section className="relative overflow-hidden py-24 px-6 text-center">
-          <div className="mx-auto max-w-4xl space-y-6">
-            <span
-              className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider uppercase"
-              style={{ borderColor: "var(--border)", color: "var(--accent)" }}
+        imageUrl,
+        imageAlt,
+        imagePosition,
+        imageFit,
+        mobileAlignment,
+        desktopAlignment,
+        paddingY,
+      }) => {
+        const padClass =
+          paddingY === "compact"
+            ? "py-12 md:py-16"
+            : paddingY === "spacious"
+              ? "py-24 md:py-36"
+              : "py-16 md:py-24";
+
+        const alignClass = `${mobileAlignment === "left" ? "text-left items-start" : "text-center items-center"} ${
+          desktopAlignment === "left" ? "md:text-left md:items-start" : "md:text-center md:items-center"
+        }`;
+
+        const ctaJustify = `${mobileAlignment === "left" ? "justify-start" : "justify-center"} ${
+          desktopAlignment === "left" ? "md:justify-start" : "md:justify-center"
+        }`;
+
+        const hasImage = Boolean(imageUrl?.trim());
+        const isSplit = hasImage && (imagePosition === "left" || imagePosition === "right");
+
+        return (
+          <section className={`relative overflow-hidden px-4 sm:px-6 ${padClass}`}>
+            {hasImage && imagePosition === "background" && (
+              <div className="absolute inset-0 -z-10">
+                <img
+                  src={imageUrl}
+                  alt={imageAlt || title}
+                  className={`h-full w-full opacity-25 ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+              </div>
+            )}
+
+            <div
+              className={`mx-auto max-w-6xl ${
+                isSplit
+                  ? "grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12"
+                  : "flex flex-col items-center"
+              }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              {badge}
-            </span>
-            <h1
-              className="text-4xl font-extrabold tracking-tight sm:text-6xl"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              {title}
-            </h1>
-            <p className="mx-auto max-w-2xl text-lg opacity-80">{subtitle}</p>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              <Link
-                href={primaryCtaHref || "#"}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold transition hover:opacity-90"
-                style={{
-                  backgroundColor: "var(--primary)",
-                  color: "var(--primary-foreground)",
-                  borderRadius: "var(--radius)",
-                }}
-              >
-                {primaryCtaLabel}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href={secondaryCtaHref || "#"}
-                className="inline-flex items-center gap-2 border px-6 py-3 text-sm font-semibold transition hover:opacity-80"
-                style={{
-                  borderColor: "var(--border)",
-                  borderRadius: "var(--radius)",
-                }}
-              >
-                {secondaryCtaLabel}
-              </Link>
+              {hasImage && imagePosition === "top" && (
+                <div className="mb-8 w-full max-w-3xl overflow-hidden border" style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}>
+                  <img
+                    src={imageUrl}
+                    alt={imageAlt || title}
+                    className={`max-h-[420px] w-full ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                  />
+                </div>
+              )}
+
+              {isSplit && imagePosition === "left" && (
+                <div className="overflow-hidden border" style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}>
+                  <img
+                    src={imageUrl}
+                    alt={imageAlt || title}
+                    className={`h-64 w-full sm:h-80 md:h-96 ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                  />
+                </div>
+              )}
+
+              <div className={`flex flex-col space-y-5 ${isSplit ? "" : "max-w-4xl"} ${alignClass}`}>
+                <span
+                  className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider uppercase"
+                  style={{ borderColor: "var(--border)", color: "var(--accent)" }}
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {badge}
+                </span>
+                <h1
+                  className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+                  style={{ fontFamily: "var(--font-heading)" }}
+                >
+                  {title}
+                </h1>
+                <p className="max-w-2xl text-base opacity-80 sm:text-lg">{subtitle}</p>
+                <div className={`flex flex-wrap gap-3 pt-2 ${ctaJustify}`}>
+                  <Link
+                    href={primaryCtaHref || "#"}
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold transition hover:opacity-90"
+                    style={{
+                      backgroundColor: "var(--primary)",
+                      color: "var(--primary-foreground)",
+                      borderRadius: "var(--radius)",
+                    }}
+                  >
+                    {primaryCtaLabel}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href={secondaryCtaHref || "#"}
+                    className="inline-flex items-center gap-2 border px-6 py-3 text-sm font-semibold transition hover:opacity-80"
+                    style={{
+                      borderColor: "var(--border)",
+                      borderRadius: "var(--radius)",
+                    }}
+                  >
+                    {secondaryCtaLabel}
+                  </Link>
+                </div>
+              </div>
+
+              {isSplit && imagePosition === "right" && (
+                <div className="overflow-hidden border" style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}>
+                  <img
+                    src={imageUrl}
+                    alt={imageAlt || title}
+                    className={`h-64 w-full sm:h-80 md:h-96 ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                  />
+                </div>
+              )}
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 
     StatsBanner: {
