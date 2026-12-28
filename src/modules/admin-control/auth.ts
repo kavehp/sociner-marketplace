@@ -5,6 +5,7 @@ import { rolesPermissions } from "@/db/schema";
 
 export interface AdminSession {
   userId: string;
+  email: string | null;
   role: "SUPER_ADMIN" | "ADMIN" | "MODERATOR" | "USER";
   impersonatedUserId: string | null;
   impersonatedUsername: string | null;
@@ -14,11 +15,15 @@ export interface AdminSession {
 export const IMPERSONATE_COOKIE_ID = "sociner_impersonate_id";
 export const IMPERSONATE_COOKIE_NAME = "sociner_impersonate_name";
 
+const SUPER_ADMIN_EMAILS = (
+  process.env.SUPER_ADMIN_EMAILS ?? "kaveh.pajouhan@gmail.com"
+)
+  .split(",")
+  .map((e) => e.trim().toLowerCase());
+
 /**
  * Resolves the current Admin session.
- * In production, this integrates with Supabase Auth session cookies.
- * For local/dev without Supabase Auth configured, defaults to SUPER_ADMIN
- * when `NODE_ENV !== "production"` or when `x-sociner-admin-key` matches.
+ * Verifies Supabase Auth cookie against SUPER_ADMIN_EMAILS when NEXT_PUBLIC_SUPABASE_URL is configured.
  */
 export async function getAdminSession(): Promise<AdminSession> {
   const cookieStore = await cookies();
@@ -29,13 +34,73 @@ export async function getAdminSession(): Promise<AdminSession> {
   const ipAddress =
     headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "127.0.0.1";
 
-  // Placeholder for Supabase Auth user resolution; defaults to Super Admin in dev
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  // Check Supabase auth cookie if configured
+  if (supabaseUrl) {
+    const authCookie = cookieStore
+      .getAll()
+      .find((c) => c.name.startsWith("sb-") && c.name.endsWith("-auth-token"));
+
+    if (!authCookie) {
+      return {
+        userId: "",
+        email: null,
+        role: "USER",
+        impersonatedUserId: null,
+        impersonatedUsername: null,
+        ipAddress,
+      };
+    }
+
+    try {
+      const parsed = JSON.parse(authCookie.value);
+      const accessToken = Array.isArray(parsed) ? parsed[0] : parsed?.access_token;
+      if (accessToken && supabaseAnonKey) {
+        const res = await fetch(`${supabaseUrl}/auth/v1/user`, {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            apikey: supabaseAnonKey,
+          },
+          cache: "no-store",
+        });
+        if (res.ok) {
+          const user = await res.json();
+          const email = (user?.email ?? "").toLowerCase();
+          const isSuperAdmin = SUPER_ADMIN_EMAILS.includes(email);
+          return {
+            userId: user.id,
+            email,
+            role: isSuperAdmin ? "SUPER_ADMIN" : "USER",
+            impersonatedUserId,
+            impersonatedUsername,
+            ipAddress,
+          };
+        }
+      }
+    } catch {
+      // Invalid cookie -> unauthenticated
+    }
+
+    return {
+      userId: "",
+      email: null,
+      role: "USER",
+      impersonatedUserId: null,
+      impersonatedUsername: null,
+      ipAddress,
+    };
+  }
+
+  // Local dev fallback when Supabase Auth env is not configured
   const userId =
     headerStore.get("x-sociner-user-id") ?? "00000000-0000-0000-0000-000000000000";
   const role = (headerStore.get("x-sociner-role") as AdminSession["role"]) ?? "SUPER_ADMIN";
 
   return {
     userId,
+    email: "kaveh.pajouhan@gmail.com",
     role,
     impersonatedUserId,
     impersonatedUsername,
@@ -53,7 +118,7 @@ export async function requirePermission(permission: string): Promise<AdminSessio
     return session;
   }
 
-  if (!db) {
+  if (!db || !session.userId) {
     throw new Error(`Forbidden: missing permission '${permission}'`);
   }
 

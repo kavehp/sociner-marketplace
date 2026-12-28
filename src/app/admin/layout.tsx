@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   LayoutDashboard,
   Palette,
@@ -17,6 +18,9 @@ import { stopImpersonationAction } from "@/modules/admin-control/actions";
 
 async function ImpersonationBanner() {
   const session = await getAdminSession();
+  if (session.role !== "SUPER_ADMIN" && session.role !== "ADMIN") {
+    redirect("/auth");
+  }
   if (!session.impersonatedUserId) return null;
 
   return (
