@@ -28,7 +28,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL("/auth?error=missing_google_env", req.url));
   }
 
-  const redirectUri = `${req.nextUrl.origin}/api/auth/google/callback`;
+  const envUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "");
+  const origin =
+    envUrl && !envUrl.includes("localhost") ? envUrl : req.nextUrl.origin;
+  const redirectUri = `${origin}/api/auth/google/callback`;
 
   // 1. Exchange authorization code for Google access_token
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {

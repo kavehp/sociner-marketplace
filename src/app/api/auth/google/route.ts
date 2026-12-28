@@ -11,7 +11,9 @@ export async function GET(req: NextRequest) {
   }
 
   const state = crypto.randomBytes(24).toString("hex");
-  const origin = req.nextUrl.origin;
+  const envUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "");
+  const origin =
+    envUrl && !envUrl.includes("localhost") ? envUrl : req.nextUrl.origin;
   const redirectUri = `${origin}/api/auth/google/callback`;
 
   const googleAuthUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
