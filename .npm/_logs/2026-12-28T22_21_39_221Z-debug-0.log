@@ -1,0 +1,24 @@
+0 verbose cli /opt/nvm/versions/node/v22.23.5/bin/node /opt/nvm/versions/node/v22.23.5/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@12.2.2
+2 info using node@v22.23.5
+3 silly config load:file:/opt/nvm/versions/node/v22.23.5/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/antigravity/.npmrc
+5 silly config load:file:/opt/nvm/versions/node/v22.23.5/etc/npmrc
+6 verbose title npm exec modern-web-guidance@latest search container queries responsive
+7 verbose argv "exec" "--yes" "--" "modern-web-guidance@latest" "search" "container queries responsive"
+8 verbose logfile logs-max:10 dir:/home/antigravity/.npm/_logs/2026-12-28T22_21_39_221Z-
+9 verbose logfile /home/antigravity/.npm/_logs/2026-12-28T22_21_39_221Z-debug-0.log
+10 silly logfile start cleaning logs, removing 1 files
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 http fetch GET 200 https://registry.npmjs.org/modern-web-guidance 119ms (cache revalidated)
+14 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+15 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+16 notice run sociner-init@0.1.0 npx
+17 notice run 'modern-web-guidance' search container queries responsive
+18 verbose cwd /home/antigravity
+19 verbose os Linux 6.18.65
+20 verbose node v22.23.5
+21 verbose npm  v12.2.2
+22 verbose exit 0
+23 info ok

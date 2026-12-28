@@ -1,0 +1,36 @@
+npm notice run sociner-init@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 99ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 38.9s
+  Running TypeScript ...
+  Finished TypeScript in 7.6s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/13) ...
+  Generating static pages using 3 workers (3/13) 
+  Generating static pages using 3 workers (6/13) 
+  Generating static pages using 3 workers (9/13) 
+✓ Generating static pages using 3 workers (13/13) in 3.4s
+  Finalizing page optimization ...
+
+Route (app)               Revalidate  Expire
+┌ ○ /                             1h      1y
+├ ○ /_not-found                   1h      1y
+├ ƒ /admin
+├ ƒ /admin/appearance
+├ ƒ /admin/engine
+├ ƒ /admin/finance
+├ ƒ /admin/ops
+├ ƒ /admin/studio
+├ ƒ /api/webhooks/crypto
+├ ○ /contests/new                 1h      1y
+├ ○ /explore                      1h      1y
+├ ƒ /p/[slug]
+└ ƒ /poll/[slug]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

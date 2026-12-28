@@ -1,0 +1,8 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main 5c253c3] fix: responsive header/admin, real store/contest links, explore freeze, and Google Super Admin login
+ 13 files changed, 379 insertions(+), 172 deletions(-)
+ create mode 100644 src/components/SiteFooter.tsx
+ create mode 100644 src/components/SiteHeader.tsx
+To https://github.com/kavehp/sociner-marketplace.git
+   887e23b..5c253c3  main -> main

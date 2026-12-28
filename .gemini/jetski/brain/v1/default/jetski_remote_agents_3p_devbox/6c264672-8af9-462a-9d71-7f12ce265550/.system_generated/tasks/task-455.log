@@ -1,0 +1,7 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main fedd3cc] fix(auth): add dedicated /auth/callback to capture OAuth token before SSR redirect
+ 4 files changed, 37 insertions(+), 12 deletions(-)
+ create mode 100644 src/app/auth/callback/page.tsx
+To https://github.com/kavehp/sociner-marketplace.git
+   e298c5f..fedd3cc  main -> main

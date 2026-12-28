@@ -125,7 +125,7 @@ export const DEFAULT_PUCK_HOME_DATA = {
         badge: "100% ON-CHAIN & CEX ESCROW",
         title: "Design Contests Powered by Instant Crypto Escrow",
         subtitle:
-          "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDC on Base or Arbitrum.",
+          "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDT, ETH, BTC, TRON & BNB.",
         primaryCtaLabel: "Launch a Contest",
         primaryCtaHref: "/contests/new",
         secondaryCtaLabel: "Explore Active Pools",

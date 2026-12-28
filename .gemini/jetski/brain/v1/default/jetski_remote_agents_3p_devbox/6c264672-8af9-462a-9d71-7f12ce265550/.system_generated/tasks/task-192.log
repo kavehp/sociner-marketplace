@@ -1,0 +1,29 @@
+npm notice run sociner-init@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 332ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 36.2s
+  Running TypeScript ...
+  Finished TypeScript in 14.2s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/15) ...
+  Generating static pages using 3 workers (3/15) 
+Error: Route "/admin/studio": Next.js encountered the unstable value `crypto.randomUUID()` in a Client Component.
+
+This value would be evaluated during the prerender, instead of recomputed on each visit.
+
+Ways to fix this:
+  - [stream] Wrap the Client Component in `<Suspense fallback={...}>`
+  - [defer] Move the read into a `useEffect` or event handler
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto-client
+    at ignore-listed frames
+To get a more detailed stack trace and pinpoint the issue, try one of the following:
+  - Start the app in development mode by running `next dev`, then open "/admin/studio" in your browser to investigate the error.
+  - Rerun the production build with `next build --debug-prerender` to generate better stack traces.
+Error occurred prerendering page "/admin/studio". Read more: https://nextjs.org/docs/messages/prerender-error
+Export encountered an error on /admin/studio/page: /admin/studio, exiting the build.

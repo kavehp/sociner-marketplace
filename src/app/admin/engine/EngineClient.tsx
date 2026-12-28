@@ -48,9 +48,9 @@ export function EngineClient({
   const [catName, setCatName] = useState("");
   const [catMinPrize, setCatMinPrize] = useState("100.00");
   const [catExts, setCatExts] = useState(".png, .svg, .fig, .ai");
-  const [netChainId, setNetChainId] = useState(8453);
-  const [netName, setNetName] = useState("Base Mainnet");
-  const [netSymbol, setNetSymbol] = useState("USDC");
+  const [netChainId, setNetChainId] = useState(728126428);
+  const [netName, setNetName] = useState("TRON (TRC-20)");
+  const [netSymbol, setNetSymbol] = useState("USDT");
   const [netTreasury, setNetTreasury] = useState("0x0000000000000000000000000000000000000000");
   const [flagKey, setFlagKey] = useState("social_polls");
   const [flagStatus, setFlagStatus] = useState<"OFF" | "ADMIN_ONLY" | "BETA" | "PUBLIC">("PUBLIC");

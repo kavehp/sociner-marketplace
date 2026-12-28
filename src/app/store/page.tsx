@@ -8,22 +8,22 @@ const STORE_ITEMS = [
     id: "store-1",
     title: "ZK-Rollup Brand Identity & SVG Kit",
     author: "@studio_kael",
-    price: "180 USDC",
-    chain: "Base",
+    price: "180 USDT",
+    chain: "TRON TRC-20",
   },
   {
     id: "store-2",
     title: "24-Piece Web3 Mascot Sticker Pack",
     author: "@nova_type",
-    price: "95 USDC",
-    chain: "Arbitrum",
+    price: "95 USDT",
+    chain: "BNB BEP-20",
   },
   {
     id: "store-3",
     title: "Perp DEX Dark Glassmorphism UI Kit",
     author: "@pixel_vortex",
-    price: "240 USDC",
-    chain: "Base",
+    price: "240 USDT",
+    chain: "Ethereum",
   },
 ];
 
@@ -39,7 +39,7 @@ export default function StorePage() {
               Ready-Made Crypto Design Store
             </h1>
             <p className="mt-1 text-sm opacity-75">
-              Instant-buy non-winning contest concepts &amp; brand kits settled in USDC.
+              Instant-buy non-winning contest concepts &amp; brand kits settled in USDT, ETH, BTC, TRON &amp; BNB.
             </p>
           </div>
           <Link
@@ -64,7 +64,13 @@ export default function StorePage() {
             >
               <div>
                 <div className="flex items-center justify-between text-xs opacity-70">
-                  <span style={{ color: "var(--accent)" }}>{item.author}</span>
+                  <Link
+                    href={`/designer/${item.author.replace(/^@/, "")}`}
+                    className="hover:underline"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    {item.author}
+                  </Link>
                   <span className="inline-flex items-center gap-1">
                     <Lock className="h-3 w-3" /> {item.chain}
                   </span>
@@ -84,7 +90,7 @@ export default function StorePage() {
                     borderRadius: "var(--radius)",
                   }}
                 >
-                  Buy with USDC
+                  Buy with USDT
                 </Link>
               </div>
             </div>

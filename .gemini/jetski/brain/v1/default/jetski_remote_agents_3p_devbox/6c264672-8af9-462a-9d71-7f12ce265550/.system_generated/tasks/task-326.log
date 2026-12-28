@@ -1,0 +1,13 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main 49aa4f5] feat: add db seed, admin image upload API, and remaining route map pages
+ 8 files changed, 413 insertions(+), 1 deletion(-)
+ create mode 100644 src/app/api/admin/upload/route.ts
+ create mode 100644 src/app/auth/page.tsx
+ create mode 100644 src/app/contests/page.tsx
+ create mode 100644 src/app/designer/[username]/page.tsx
+ create mode 100644 src/app/maintenance/page.tsx
+ create mode 100644 src/app/store/page.tsx
+ create mode 100644 src/db/seed.ts
+To https://github.com/kavehp/sociner-marketplace.git
+   10c991c..49aa4f5  main -> main

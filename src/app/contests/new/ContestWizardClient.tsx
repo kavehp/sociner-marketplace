@@ -362,7 +362,7 @@ export function ContestWizardClient({
               <strong>Title:</strong> {title || "Untitled Design Contest"}
             </div>
             <div>
-              <strong>Prize Pool:</strong> {prizePoolAmount} USDC (Split:{" "}
+              <strong>Prize Pool:</strong> {prizePoolAmount} {tokenSymbol} (Split:{" "}
               {splitPool.firstPlacePercent}/{splitPool.secondPlacePercent}/
               {splitPool.thirdPlacePercent}%)
             </div>

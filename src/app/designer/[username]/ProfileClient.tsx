@@ -414,7 +414,7 @@ export function ProfileClient({ profile }: { profile: ProfileData }) {
                     </div>
                     <div className="mt-4 flex items-center justify-between">
                       <span className="font-mono font-bold" style={{ color: "var(--accent)" }}>
-                        {item.priceUsdc} USDC
+                        {item.priceUsdc} USDT
                       </span>
                       <Link
                         href="/store"

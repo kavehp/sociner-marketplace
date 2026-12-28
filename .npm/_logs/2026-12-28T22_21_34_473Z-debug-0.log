@@ -1,0 +1,37 @@
+0 verbose cli /opt/nvm/versions/node/v22.23.5/bin/node /opt/nvm/versions/node/v22.23.5/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@12.2.2
+2 info using node@v22.23.5
+3 silly config load:file:/opt/nvm/versions/node/v22.23.5/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/antigravity/.npmrc
+5 silly config load:file:/opt/nvm/versions/node/v22.23.5/etc/npmrc
+6 verbose title npm exec modern-web-guidance@latest search accessible tabs panel
+7 verbose argv "exec" "--yes" "--" "modern-web-guidance@latest" "search" "accessible tabs panel"
+8 verbose logfile logs-max:10 dir:/home/antigravity/.npm/_logs/2026-12-28T22_21_34_473Z-
+9 verbose logfile /home/antigravity/.npm/_logs/2026-12-28T22_21_34_473Z-debug-0.log
+10 silly logfile start cleaning logs, removing 1 files
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 http fetch GET 200 https://registry.npmjs.org/modern-web-guidance 187ms (cache miss)
+14 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+15 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+16 silly idealTree buildDeps
+17 silly fetch manifest modern-web-guidance@1.0.5
+18 silly packumentCache full:https://registry.npmjs.org/modern-web-guidance cache-miss
+19 http fetch GET 200 https://registry.npmjs.org/modern-web-guidance 59ms (cache miss)
+20 silly packumentCache full:https://registry.npmjs.org/modern-web-guidance set size:undefined disposed:false
+21 silly placeDep ROOT modern-web-guidance@1.0.5 OK for:  want: 1.0.5
+22 silly reify moves {}
+23 silly audit bulk request { 'modern-web-guidance': [ '1.0.5' ] }
+24 http cache modern-web-guidance@https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-1.0.5.tgz 0ms (cache hit)
+25 silly tarball no local data for modern-web-guidance@https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-1.0.5.tgz. Extracting by manifest.
+26 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 108ms
+27 silly audit report {}
+28 http fetch GET 200 https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-1.0.5.tgz 1315ms (cache miss)
+29 notice run sociner-init@0.1.0 npx
+30 notice run 'modern-web-guidance' search accessible tabs panel
+31 verbose cwd /home/antigravity
+32 verbose os Linux 6.18.65
+33 verbose node v22.23.5
+34 verbose npm  v12.2.2
+35 verbose exit 0
+36 info ok

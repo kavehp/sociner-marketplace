@@ -1,0 +1,6 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main ec31e78] fix: remove PII leak on /auth and eliminate HTTP 500s on /contests/new & /poll/demo
+ 3 files changed, 41 insertions(+), 22 deletions(-)
+To https://github.com/kavehp/sociner-marketplace.git
+   d4bebb2..ec31e78  main -> main

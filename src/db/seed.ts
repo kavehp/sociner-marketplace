@@ -206,7 +206,14 @@ async function seed() {
         publishedAt: new Date(),
         seoMeta: { title: p.title },
       })
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: puckPages.slug,
+        set: {
+          title: p.title,
+          layoutData: p.layoutData,
+          updatedAt: new Date(),
+        },
+      });
   }
 
   console.log("Seed completed successfully!");

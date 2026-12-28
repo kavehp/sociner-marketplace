@@ -1,0 +1,17 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'next' start -p 3001
+▲ Next.js 16.5.3
+- Local:         http://localhost:3001
+- Network:       http://192.168.0.2:3001
+✓ Ready in 246ms
+✓ Running next.config.ts took 65ms
+/ -> 200
+/admin -> 200
+/admin/appearance -> 200
+/admin/studio -> 200
+/admin/engine -> 200
+/admin/ops -> 200
+/admin/finance -> 200
+/contests/new -> 200
+/explore -> 200
+/poll/demo -> 200

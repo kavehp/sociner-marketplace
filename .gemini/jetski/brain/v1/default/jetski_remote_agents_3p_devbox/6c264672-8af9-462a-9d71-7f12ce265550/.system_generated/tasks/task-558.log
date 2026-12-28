@@ -1,0 +1,10 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsx' src/db/seed.ts
+Seeding Sociner database...
+Seed completed successfully!
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main 7235117] feat(crypto): audit & upgrade SocinerEscrow.sol, set USDT primary, add ETH/BTC/TRON/BNB/SOL + Super Admin currency controls
+ 8 files changed, 281 insertions(+), 55 deletions(-)
+To https://github.com/kavehp/sociner-marketplace.git
+   b02ba80..7235117  main -> main

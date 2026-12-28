@@ -17,7 +17,7 @@ async function PollContent({
 
   let pollData = {
     id: `demo-${slug}`,
-    question: "Which finalist concept should win the 2,500 USDC ZK-Wallet Bounty?",
+    question: "Which finalist concept should win the 2,500 USDT ZK-Wallet Bounty?",
     options: [
       { id: "opt-1", label: "Concept A — Neon Brutalist Shield", votes: 42 },
       { id: "opt-2", label: "Concept B — Minimalist Orbit Glyph", votes: 68 },

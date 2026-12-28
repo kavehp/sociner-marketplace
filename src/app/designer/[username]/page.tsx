@@ -43,7 +43,7 @@ export default async function DesignerProfilePage({
     headline:
       dbUser?.bio ||
       (resolvedRole === "CLIENT"
-        ? "Web3 Protocol & Venture Studio hosting high-trust design bounties with instant L2 USDC settlement."
+        ? "Web3 Protocol & Venture Studio hosting high-trust design bounties with instant USDT, ETH & BNB settlement."
         : resolvedRole === "CURATOR"
           ? "Design critic & community curator spotlighting standout Web3 identities and DeFi interfaces."
           : "Senior Brand Identity & Web3 Product Designer specializing in minimalist geometric systems and DeFi UX."),
@@ -56,7 +56,7 @@ export default async function DesignerProfilePage({
           : "Available for Bounties",
     specialties:
       resolvedRole === "CLIENT"
-        ? ["Base USDC Escrow", "Brand Bounties", "Split-Pool Payouts"]
+        ? ["USDT TRC-20 Escrow", "Brand Bounties", "Split-Pool Payouts"]
         : resolvedRole === "CURATOR"
           ? ["Visual Critique", "Typography", "Web3 Aesthetics"]
           : ["Brand Identity", "DeFi UI/UX", "Vector Systems", "Figma & Illustrator"],
@@ -77,7 +77,7 @@ export default async function DesignerProfilePage({
             ]
           : [
               { label: "Win Rate", value: "34%" },
-              { label: "USDC Earned", value: "$18,400" },
+              { label: "USDT Earned", value: "$18,400" },
               { label: "Contests Won", value: "11" },
               { label: "Appreciations", value: "2.4k" },
             ],
@@ -86,7 +86,7 @@ export default async function DesignerProfilePage({
         id: "work-1",
         title: "ZK-Vault Geometric Identity & Icon System",
         category: "Brand Identity",
-        badge: resolvedRole === "CLIENT" ? "2,500 USDC Bounty" : "1st Place Winner",
+        badge: resolvedRole === "CLIENT" ? "2,500 USDT Bounty" : "1st Place Winner",
         imageUrl: "/images/zk-wallet-brand.jpg",
         likes: 342,
         priceUsdc: "180",
@@ -95,7 +95,7 @@ export default async function DesignerProfilePage({
         id: "work-2",
         title: "Aura Protocol Analytics & Liquidity Terminal",
         category: "UI/UX & DeFi App",
-        badge: resolvedRole === "CLIENT" ? "4,000 USDC Bounty" : "Finalist Pick",
+        badge: resolvedRole === "CLIENT" ? "4,000 USDT Bounty" : "Finalist Pick",
         imageUrl: "/images/defi-ui-kit.jpg",
         likes: 219,
         priceUsdc: "240",

@@ -1,0 +1,8 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main 0648674] feat(auth): direct Google OAuth route on own domain without exposing supabase.co
+ 5 files changed, 265 insertions(+), 46 deletions(-)
+ create mode 100644 src/app/api/auth/google/callback/route.ts
+ create mode 100644 src/app/api/auth/google/route.ts
+To https://github.com/kavehp/sociner-marketplace.git
+   fedd3cc..0648674  main -> main

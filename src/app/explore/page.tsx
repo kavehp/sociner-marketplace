@@ -10,10 +10,10 @@ async function ExploreContent() {
   let posts = [
     {
       id: "demo-1",
-      content: "[READY-MADE STORE • 180 USDC] ZK-Rollup Brand Identity & SVG Kit",
+      content: "[READY-MADE STORE • 180 USDT] ZK-Rollup Brand Identity & SVG Kit",
       likesCount: 84,
       author: "@studio_kael",
-      tag: "180 USDC",
+      tag: "180 USDT",
     },
     {
       id: "demo-2",
@@ -24,10 +24,10 @@ async function ExploreContent() {
     },
     {
       id: "demo-3",
-      content: "[READY-MADE STORE • 95 USDC] 24-Piece Web3 Mascot Sticker Pack",
+      content: "[READY-MADE STORE • 95 USDT] 24-Piece Web3 Mascot Sticker Pack",
       likesCount: 61,
       author: "@nova_type",
-      tag: "95 USDC",
+      tag: "95 USDT",
     },
   ];
 

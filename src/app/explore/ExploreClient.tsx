@@ -37,11 +37,11 @@ export function ExploreClient({
           id: `new-${Date.now()}`,
           content:
             mode === "STORE"
-              ? "[READY-MADE STORE • 120 USDC] Modular L2 DeFi Icon Set"
+              ? "[READY-MADE STORE • 120 USDT] Modular L2 DeFi Icon Set"
               : "[PORTFOLIO] Modular L2 DeFi Icon Set",
           likesCount: 1,
           author: "@you",
-          tag: mode === "STORE" ? "120 USDC" : "Portfolio",
+          tag: mode === "STORE" ? "120 USDT" : "Portfolio",
         },
         ...prev,
       ]);

@@ -1,0 +1,9 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main e298c5f] feat(auth): hide Admin link from public, add multi-role Sign In/Up and /dashboard
+ 5 files changed, 324 insertions(+), 21 deletions(-)
+ create mode 100644 src/app/api/auth/logout/route.ts
+ create mode 100644 src/app/api/auth/me/route.ts
+ create mode 100644 src/app/dashboard/page.tsx
+To https://github.com/kavehp/sociner-marketplace.git
+   420ce99..e298c5f  main -> main

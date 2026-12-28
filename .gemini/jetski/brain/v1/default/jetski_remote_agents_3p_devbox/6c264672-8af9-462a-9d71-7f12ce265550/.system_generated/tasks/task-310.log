@@ -1,0 +1,4 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsx' src/db/seed.ts
+Seeding Sociner database...
+Seed completed successfully!

@@ -175,7 +175,7 @@ export const puckConfig: Config<SocinerPuckProps> = {
         badge: "100% ON-CHAIN & CEX ESCROW",
         title: "Design Contests Powered by Instant Crypto Escrow",
         subtitle:
-          "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDC.",
+          "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDT, ETH, BTC, TRON & BNB.",
         primaryCtaLabel: "Launch a Contest",
         primaryCtaHref: "/contests/new",
         secondaryCtaLabel: "Explore Active Pools",
@@ -391,22 +391,22 @@ export const puckConfig: Config<SocinerPuckProps> = {
         const sampleContests = [
           {
             title: "DeFi Yield Aggregator Brand & UI Kit",
-            prize: "2,500 USDC",
-            chain: "Base",
+            prize: "2,500 USDT",
+            chain: "TRON TRC-20",
             entries: 34,
             ends: "3d left",
           },
           {
             title: "L2 Rollup Mascot & 3D Sticker Pack",
-            prize: "1,200 USDC",
-            chain: "Arbitrum",
+            prize: "1,200 USDT",
+            chain: "BNB BEP-20",
             entries: 19,
             ends: "5d left",
           },
           {
             title: "Zero-Knowledge Wallet Mobile App",
-            prize: "4,000 USDC",
-            chain: "Base",
+            prize: "1.5 ETH",
+            chain: "Ethereum",
             entries: 52,
             ends: "2d left",
           },

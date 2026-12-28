@@ -1,0 +1,9 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main 3a574e9] feat(profiles): design PR-grade role-based profiles for Designers, Contest Hosts, and Curators
+ 6 files changed, 666 insertions(+), 29 deletions(-)
+ create mode 100644 public/images/defi-ui-kit.jpg
+ create mode 100644 public/images/zk-wallet-brand.jpg
+ create mode 100644 src/app/designer/[username]/ProfileClient.tsx
+To https://github.com/kavehp/sociner-marketplace.git
+   0648674..3a574e9  main -> main

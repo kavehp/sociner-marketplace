@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Sociner — Crypto-Powered Social & Design Contest Marketplace",
   description:
-    "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDC.",
+    "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDT, ETH, BTC, TRON & BNB.",
 };
 
 export default async function RootLayout({

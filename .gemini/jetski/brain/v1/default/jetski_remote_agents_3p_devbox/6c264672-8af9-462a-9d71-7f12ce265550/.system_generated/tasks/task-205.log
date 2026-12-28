@@ -1,0 +1,41 @@
+npm notice run sociner-init@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 60ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 18.6s
+  Running TypeScript ...
+  Finished TypeScript in 6.9s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/15) ...
+  Generating static pages using 3 workers (3/15) 
+  Generating static pages using 3 workers (7/15) 
+  Generating static pages using 3 workers (11/15) 
+✓ Generating static pages using 3 workers (15/15) in 1025ms
+  Finalizing page optimization ...
+
+Route (app)               Revalidate  Expire
+┌ ○ /                             1h      1y
+├ ○ /_not-found                   1h      1y
+├ ◐ /admin                        1h      1y
+├ ◐ /admin/appearance             1h      1y
+├ ◐ /admin/engine                 1h      1y
+├ ◐ /admin/finance                1h      1y
+├ ◐ /admin/ops                    1h      1y
+├ ◐ /admin/studio                 1h      1y
+├ ƒ /api/webhooks/crypto
+├ ○ /contests/new                 1h      1y
+├ ○ /explore                      1h      1y
+├   /p/[slug]                     1h      1y
+│ └ ◐ /p/[slug]                   1h      1y
+└   /poll/[slug]                  1h      1y
+  └ ◐ /poll/[slug]                1h      1y
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+

@@ -58,7 +58,7 @@ export async function publishToExploreAction(input: {
   const session = await getAdminSession();
   const content =
     input.mode === "STORE"
-      ? `[READY-MADE STORE • ${input.priceUsdc ?? "150"} USDC] ${input.title}`
+      ? `[READY-MADE STORE • ${input.priceUsdc ?? "150"} USDT] ${input.title}`
       : `[PORTFOLIO] ${input.title}`;
 
   if (db) {

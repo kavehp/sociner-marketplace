@@ -1,0 +1,6 @@
+npm notice run sociner-init@0.1.0 npx
+npm notice run 'tsc' --noEmit
+[main d4bebb2] security: enforce Supabase Google OAuth + SUPER_ADMIN email guard on /admin
+ 2 files changed, 74 insertions(+), 5 deletions(-)
+To https://github.com/kavehp/sociner-marketplace.git
+   5c253c3..d4bebb2  main -> main
