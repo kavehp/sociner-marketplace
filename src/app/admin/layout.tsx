@@ -62,8 +62,27 @@ export default function AdminLayout({
         <ImpersonationBanner />
       </Suspense>
 
-      <div className="flex flex-1">
-        <aside className="w-64 shrink-0 border-r border-zinc-800 bg-zinc-900/50 p-5 flex flex-col justify-between">
+      <div className="flex flex-1 flex-col md:flex-row">
+        {/* Mobile Admin Top Bar */}
+        <div className="flex md:hidden items-center justify-between border-b border-zinc-800 bg-zinc-900 px-4 py-3 overflow-x-auto gap-3">
+          <span className="text-sm font-extrabold text-white shrink-0">
+            SOCINER <span className="text-indigo-400">GOD</span>
+          </span>
+          <div className="flex items-center gap-2 text-xs">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="shrink-0 rounded bg-zinc-800 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-700"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Sidebar */}
+        <aside className="hidden md:flex w-64 shrink-0 border-r border-zinc-800 bg-zinc-900/50 p-5 flex-col justify-between">
           <div>
             <div className="mb-8 flex items-center justify-between">
               <span className="text-lg font-extrabold tracking-tight text-white">

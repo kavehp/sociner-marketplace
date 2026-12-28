@@ -177,7 +177,7 @@ export const puckConfig: Config<SocinerPuckProps> = {
         subtitle:
           "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDC.",
         primaryCtaLabel: "Launch a Contest",
-        primaryCtaHref: "/admin/studio",
+        primaryCtaHref: "/contests/new",
         secondaryCtaLabel: "Explore Active Pools",
         secondaryCtaHref: "#contests",
         imageUrl: "",
@@ -397,7 +397,7 @@ export const puckConfig: Config<SocinerPuckProps> = {
             ends: "3d left",
           },
           {
-            title: "L2 RollupMascot & 3D Sticker Pack",
+            title: "L2 Rollup Mascot & 3D Sticker Pack",
             prize: "1,200 USDC",
             chain: "Arbitrum",
             entries: 19,
@@ -413,7 +413,7 @@ export const puckConfig: Config<SocinerPuckProps> = {
         ].slice(0, limit || 3);
 
         return (
-          <section id="contests" className="mx-auto max-w-6xl px-6 py-16">
+          <section id="contests" className="scroll-mt-24 mx-auto max-w-6xl px-6 py-16">
             <div className="mb-10 flex items-end justify-between">
               <div>
                 <h2 className="text-3xl font-bold">{heading}</h2>

@@ -3,6 +3,8 @@ import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { socialPosts } from "@/db/schema";
 import { ExploreClient } from "./ExploreClient";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 async function ExploreContent() {
   let posts = [
@@ -55,8 +57,14 @@ async function ExploreContent() {
 
 export default function ExplorePage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-sm opacity-70">Loading Explore...</div>}>
-      <ExploreContent />
-    </Suspense>
+    <div className="min-h-screen flex flex-col">
+      <SiteHeader />
+      <main className="flex-1">
+        <Suspense fallback={<div className="p-12 text-center text-sm opacity-70">Loading Explore...</div>}>
+          <ExploreContent />
+        </Suspense>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

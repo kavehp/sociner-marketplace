@@ -4,6 +4,8 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { polls } from "@/db/schema";
 import { PollClient } from "./PollClient";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 async function PollContent({
   params,
@@ -61,8 +63,14 @@ export default function ShareablePollPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-sm opacity-70">Loading poll...</div>}>
-      <PollContent params={params} />
-    </Suspense>
+    <div className="min-h-screen flex flex-col">
+      <SiteHeader />
+      <main className="flex-1">
+        <Suspense fallback={<div className="p-12 text-center text-sm opacity-70">Loading poll...</div>}>
+          <PollContent params={params} />
+        </Suspense>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

@@ -127,7 +127,7 @@ export const DEFAULT_PUCK_HOME_DATA = {
         subtitle:
           "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDC on Base or Arbitrum.",
         primaryCtaLabel: "Launch a Contest",
-        primaryCtaHref: "/admin/studio",
+        primaryCtaHref: "/contests/new",
         secondaryCtaLabel: "Explore Active Pools",
         secondaryCtaHref: "#contests",
       },
