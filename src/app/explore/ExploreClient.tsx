@@ -113,9 +113,13 @@ export function ExploreClient({
           >
             <div>
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold" style={{ color: "var(--accent)" }}>
+                <a
+                  href={`/designer/${post.author.replace(/^@/, "")}`}
+                  className="font-semibold hover:underline"
+                  style={{ color: "var(--accent)" }}
+                >
                   {post.author}
-                </span>
+                </a>
                 <span
                   className="rounded-full border px-2 py-0.5 text-[10px] font-semibold"
                   style={{ borderColor: "var(--border)" }}
