@@ -10,6 +10,8 @@ import {
   UserCheck,
   Coins,
 } from "lucide-react";
+
+export const dynamic = "force-dynamic";
 import { getAdminSession } from "@/modules/admin-control/auth";
 import { stopImpersonationAction } from "@/modules/admin-control/actions";
 
