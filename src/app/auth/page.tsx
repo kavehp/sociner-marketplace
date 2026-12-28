@@ -32,7 +32,7 @@ export default function AuthPage() {
         <ShieldCheck className="mx-auto h-10 w-10" style={{ color: "var(--accent)" }} />
         <h1 className="text-2xl font-bold">Super Admin &amp; Creator Sign In</h1>
         <p className="text-sm opacity-75">
-          Authorized Super Admin: <code>kaveh.pajouhan@gmail.com</code>
+          Sign in with your authorized Google account to access God-Mode controls.
         </p>
 
         {status && (

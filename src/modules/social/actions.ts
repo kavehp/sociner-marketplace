@@ -14,7 +14,12 @@ export async function castPollVoteAction(pollId: string, optionId: string) {
     return { ok: false, error: "You have already voted in this poll." };
   }
 
-  if (db) {
+  const isUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      pollId
+    );
+
+  if (db && isUuid) {
     const [poll] = await db
       .select()
       .from(polls)

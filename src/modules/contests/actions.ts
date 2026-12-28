@@ -33,26 +33,40 @@ export async function createContestAction(input: {
     return { ok: true, slug, mock: true };
   }
 
-  const endsAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  if (!session.userId) {
+    return {
+      ok: false,
+      error: "Please sign in at /auth before launching a funded contest.",
+    };
+  }
 
-  const [created] = await db
-    .insert(contests)
-    .values({
-      clientId: session.userId,
-      categoryId: input.categoryId,
-      title: input.title,
-      slug,
-      briefData: input.briefData,
-      prizePoolAmount: input.prizePoolAmount,
-      tokenSymbol: input.tokenSymbol,
-      chainId: input.chainId,
-      escrowMethod: "L2_SMART_CONTRACT",
-      splitPoolConfig: input.splitPoolConfig,
-      status: "PENDING_ESCROW",
-      isBlind: input.isBlind,
-      endsAt,
-    })
-    .returning();
+  try {
+    const endsAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    const [created] = await db
+      .insert(contests)
+      .values({
+        clientId: session.userId,
+        categoryId: input.categoryId,
+        title: input.title,
+        slug,
+        briefData: input.briefData,
+        prizePoolAmount: input.prizePoolAmount,
+        tokenSymbol: input.tokenSymbol,
+        chainId: input.chainId,
+        escrowMethod: "L2_SMART_CONTRACT",
+        splitPoolConfig: input.splitPoolConfig,
+        status: "PENDING_ESCROW",
+        isBlind: input.isBlind,
+        endsAt,
+      })
+      .returning();
 
-  return { ok: true, contestId: created.id, slug: created.slug };
+    return { ok: true, contestId: created.id, slug: created.slug };
+  } catch (err) {
+    console.error("[createContestAction]", err);
+    return {
+      ok: false,
+      error: "Could not save contest. Ensure you are signed in and category is valid.",
+    };
+  }
 }
