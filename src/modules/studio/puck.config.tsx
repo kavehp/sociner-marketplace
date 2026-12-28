@@ -80,7 +80,52 @@ export const puckConfig: Config<SocinerPuckProps> = {
         primaryCtaHref: { type: "text" },
         secondaryCtaLabel: { type: "text" },
         secondaryCtaHref: { type: "text" },
-        imageUrl: { type: "text", label: "Hero Image URL" },
+        imageUrl: {
+          type: "custom",
+          label: "Hero Image",
+          render: ({ value, onChange }) => (
+            <div className="space-y-2">
+              <label className="flex cursor-pointer items-center justify-center rounded border border-dashed border-zinc-400 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-100">
+                {value ? "Change Image" : "Upload Image"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const fd = new FormData();
+                    fd.append("file", file);
+                    const res = await fetch("/api/admin/upload", {
+                      method: "POST",
+                      body: fd,
+                    });
+                    const json = await res.json();
+                    if (json.ok && json.url) {
+                      onChange(json.url);
+                    }
+                  }}
+                />
+              </label>
+              {value && (
+                <div className="flex items-center justify-between gap-2">
+                  <img
+                    src={value}
+                    alt="Preview"
+                    className="h-12 w-20 rounded object-cover border"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onChange("")}
+                    className="text-xs text-red-600 hover:underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
+            </div>
+          ),
+        },
         imageAlt: { type: "text", label: "Image Alt Text" },
         imagePosition: {
           type: "select",
