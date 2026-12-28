@@ -6,6 +6,7 @@ import {
   buildHtmlStyleVars,
   sanitizeCustomCss,
 } from "@/modules/config-engine/css-generator";
+import { AuthHashHandler } from "@/components/AuthHashHandler";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,6 +53,7 @@ export default async function RootLayout({
             dangerouslySetInnerHTML={{ __html: customCss }}
           />
         )}
+        <AuthHashHandler />
         {children}
       </body>
     </html>

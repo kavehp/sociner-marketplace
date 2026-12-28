@@ -41,7 +41,11 @@ export async function getAdminSession(): Promise<AdminSession> {
   if (supabaseUrl) {
     const authCookie = cookieStore
       .getAll()
-      .find((c) => c.name.startsWith("sb-") && c.name.endsWith("-auth-token"));
+      .find(
+        (c) =>
+          c.name === "sb-sociner-auth-token" ||
+          (c.name.startsWith("sb-") && c.name.endsWith("-auth-token"))
+      );
 
     if (!authCookie) {
       return {
