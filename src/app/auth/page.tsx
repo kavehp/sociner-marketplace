@@ -12,13 +12,7 @@ export default function AuthPage() {
 
   const handleGoogleLogin = () => {
     document.cookie = `sociner_selected_role=${selectedRole}; path=/; max-age=86400; SameSite=Lax`;
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    if (supabaseUrl) {
-      const redirectTo = encodeURIComponent(`${window.location.origin}/auth/callback`);
-      window.location.href = `${supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}`;
-    } else {
-      setStatus("Supabase Auth is in preview mode. Set NEXT_PUBLIC_SUPABASE_URL.");
-    }
+    window.location.href = "/api/auth/google";
   };
 
   const roles: Array<{
