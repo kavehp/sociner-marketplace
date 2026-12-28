@@ -1,14 +1,16 @@
 "use server";
 
 import { createPublicClient, http, type Hex } from "viem";
-import { base, polygon, arbitrum } from "wagmi/chains";
+import { mainnet, bsc, base, polygon, arbitrum } from "wagmi/chains";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { contests, cryptoTransactions } from "@/db/schema";
+import { contests, cryptoTransactions, walletBlacklist } from "@/db/schema";
 import { requirePermission } from "@/modules/admin-control/auth";
 import { writeAuditLog } from "@/modules/admin-control/audit";
 
 const CHAIN_MAP = {
+  [mainnet.id]: mainnet,
+  [bsc.id]: bsc,
   [base.id]: base,
   [polygon.id]: polygon,
   [arbitrum.id]: arbitrum,
@@ -16,7 +18,7 @@ const CHAIN_MAP = {
 
 /**
  * Server-side RPC receipt verification.
- * No client-side API call can mark a contest as funded without a confirmed on-chain receipt.
+ * Checks on-chain success AND walletBlacklist before locking contest funds.
  */
 export async function verifyOnChainDepositAction(input: {
   contestId: string;
@@ -27,7 +29,7 @@ export async function verifyOnChainDepositAction(input: {
 }) {
   const chain = CHAIN_MAP[input.chainId as keyof typeof CHAIN_MAP];
   if (!chain) {
-    return { ok: false, error: `Unsupported chainId: ${input.chainId}` };
+    return { ok: false, error: `Unsupported EVM chainId: ${input.chainId}` };
   }
 
   const publicClient = createPublicClient({
@@ -48,6 +50,17 @@ export async function verifyOnChainDepositAction(input: {
 
   if (!db) {
     return { ok: true, verified: true, mock: true };
+  }
+
+  // Check wallet blacklist
+  const [blacklisted] = await db
+    .select()
+    .from(walletBlacklist)
+    .where(eq(walletBlacklist.walletAddress, receipt.from.toLowerCase()))
+    .limit(1);
+
+  if (blacklisted) {
+    return { ok: false, error: "Sender wallet is blacklisted." };
   }
 
   const [existing] = await db

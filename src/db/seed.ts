@@ -113,10 +113,53 @@ async function seed() {
     await db.insert(featureFlags).values(f).onConflictDoNothing();
   }
 
-  // 6. Crypto Networks
-  await db
-    .insert(cryptoNetworks)
-    .values({
+  // 6. Crypto Networks (USDT primary + ETH, BTC, TRON, BNB + recommended USDC & SOL)
+  const networksToSeed = [
+    {
+      chainId: 728126428,
+      name: "TRON (TRC-20 Primary)",
+      tokenSymbol: "USDT",
+      tokenAddress: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      escrowContractAddress: "EXCHANGE_GATEWAY_TRC20",
+      treasuryWallet: "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb",
+      rpcUrl: "https://api.trongrid.io",
+      explorerUrl: "https://tronscan.org",
+      isActive: true,
+    },
+    {
+      chainId: 56,
+      name: "BNB Smart Chain (BEP-20)",
+      tokenSymbol: "USDT",
+      tokenAddress: "0x55d398326f99059fF775485246999027B3197955",
+      escrowContractAddress: "0x0000000000000000000000000000000000000000",
+      treasuryWallet: "0x0000000000000000000000000000000000000000",
+      rpcUrl: "https://bsc-dataseed.binance.org",
+      explorerUrl: "https://bscscan.com",
+      isActive: true,
+    },
+    {
+      chainId: 1,
+      name: "Ethereum Mainnet",
+      tokenSymbol: "ETH",
+      tokenAddress: "0x0000000000000000000000000000000000000000",
+      escrowContractAddress: "0x0000000000000000000000000000000000000000",
+      treasuryWallet: "0x0000000000000000000000000000000000000000",
+      rpcUrl: "https://eth.llamarpc.com",
+      explorerUrl: "https://etherscan.io",
+      isActive: true,
+    },
+    {
+      chainId: 0,
+      name: "Bitcoin Network",
+      tokenSymbol: "BTC",
+      tokenAddress: "NATIVE_BTC",
+      escrowContractAddress: "EXCHANGE_GATEWAY_BTC",
+      treasuryWallet: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+      rpcUrl: "https://mempool.space/api",
+      explorerUrl: "https://mempool.space",
+      isActive: true,
+    },
+    {
       chainId: 8453,
       name: "Base Mainnet",
       tokenSymbol: "USDC",
@@ -126,8 +169,22 @@ async function seed() {
       rpcUrl: "https://mainnet.base.org",
       explorerUrl: "https://basescan.org",
       isActive: true,
-    })
-    .onConflictDoNothing();
+    },
+    {
+      chainId: 101,
+      name: "Solana Mainnet",
+      tokenSymbol: "SOL",
+      tokenAddress: "NATIVE_SOL",
+      escrowContractAddress: "EXCHANGE_GATEWAY_SOL",
+      treasuryWallet: "11111111111111111111111111111111",
+      rpcUrl: "https://api.mainnet-beta.solana.com",
+      explorerUrl: "https://solscan.io",
+      isActive: true,
+    },
+  ];
+  for (const net of networksToSeed) {
+    await db.insert(cryptoNetworks).values(net).onConflictDoNothing();
+  }
 
   // 7. Puck Pages (Home + header/footer links so nothing 404s)
   const pages = [

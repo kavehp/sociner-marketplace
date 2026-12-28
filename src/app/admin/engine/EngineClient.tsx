@@ -34,7 +34,11 @@ export function EngineClient({
     chainId: number;
     name: string;
     tokenSymbol: string;
+    tokenAddress: string;
+    escrowContractAddress: string;
     treasuryWallet: string;
+    rpcUrl: string;
+    explorerUrl: string;
     isActive: boolean;
   }>;
   initialFlags: Array<{ key: string; description: string; status: string }>;
@@ -196,11 +200,73 @@ export function EngineClient({
       </div>
 
       {/* Crypto Networks */}
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
-          Crypto Networks Registry ({initialNetworks.length})
-        </h2>
-        <div className="grid gap-3 md:grid-cols-5">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-5">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
+              Crypto Currencies &amp; Networks Registry ({initialNetworks.length})
+            </h2>
+            <p className="text-xs text-zinc-500 mt-1">
+              Primary currency: <strong className="text-emerald-400">USDT</strong> · Supported: USDT, ETH, BTC, TRON, BNB, USDC, SOL
+            </p>
+          </div>
+        </div>
+
+        {initialNetworks.length > 0 && (
+          <div className="overflow-x-auto rounded-lg border border-zinc-800">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-zinc-800 bg-zinc-950 text-zinc-400 uppercase">
+                <tr>
+                  <th className="px-3 py-2.5">Network</th>
+                  <th className="px-3 py-2.5">Token</th>
+                  <th className="px-3 py-2.5">Chain ID</th>
+                  <th className="px-3 py-2.5">Treasury Wallet</th>
+                  <th className="px-3 py-2.5">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-800">
+                {initialNetworks.map((net) => (
+                  <tr key={net.chainId}>
+                    <td className="px-3 py-2.5 font-medium text-white">{net.name}</td>
+                    <td className="px-3 py-2.5 font-mono font-bold text-cyan-300">{net.tokenSymbol}</td>
+                    <td className="px-3 py-2.5 font-mono text-zinc-400">{net.chainId}</td>
+                    <td className="px-3 py-2.5 font-mono text-zinc-400 truncate max-w-[180px]">
+                      {net.treasuryWallet}
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <button
+                        type="button"
+                        disabled={isPending}
+                        onClick={() =>
+                          startTransition(async () => {
+                            const res = await upsertCryptoNetworkAction({
+                              ...net,
+                              isActive: !net.isActive,
+                            });
+                            setMsg(
+                              res.ok
+                                ? `${net.name} (${net.tokenSymbol}) is now ${!net.isActive ? "ACTIVE" : "PAUSED"}`
+                                : res.error ?? "Error"
+                            );
+                          })
+                        }
+                        className={`rounded-full px-3 py-1 text-[11px] font-bold ${
+                          net.isActive
+                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                            : "bg-zinc-800 text-zinc-400 border border-zinc-700"
+                        }`}
+                      >
+                        {net.isActive ? "ACTIVE" : "PAUSED"}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <div className="grid gap-3 md:grid-cols-5 pt-2">
           <input
             type="number"
             value={netChainId}
@@ -217,7 +283,7 @@ export function EngineClient({
           <input
             value={netSymbol}
             onChange={(e) => setNetSymbol(e.target.value)}
-            placeholder="Token"
+            placeholder="Token (USDT, ETH...)"
             className="rounded border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm"
           />
           <input
@@ -234,7 +300,7 @@ export function EngineClient({
                   chainId: netChainId,
                   name: netName,
                   tokenSymbol: netSymbol,
-                  tokenAddress: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                  tokenAddress: "0x0000000000000000000000000000000000000000",
                   escrowContractAddress: "0x0000000000000000000000000000000000000000",
                   treasuryWallet: netTreasury,
                   rpcUrl: "https://mainnet.base.org",
@@ -246,7 +312,7 @@ export function EngineClient({
             }
             className="rounded bg-zinc-800 px-4 py-2 text-xs font-semibold hover:bg-zinc-700"
           >
-            Save Network
+            + Add / Update Network
           </button>
         </div>
       </div>

@@ -26,6 +26,8 @@ export function ContestWizardClient({
   const [notes, setNotes] = useState("");
 
   const [prizePoolAmount, setPrizePoolAmount] = useState("500");
+  const [tokenSymbol, setTokenSymbol] = useState("USDT");
+  const [chainId, setChainId] = useState(728126428);
   const [splitPool, setSplitPool] = useState(defaultSplit);
   const [isBlind, setIsBlind] = useState(false);
 
@@ -44,8 +46,8 @@ export function ContestWizardClient({
           notes,
         },
         prizePoolAmount,
-        tokenSymbol: "USDC",
-        chainId: 8453,
+        tokenSymbol,
+        chainId,
         isBlind,
         splitPoolConfig: splitPool,
       });
@@ -228,17 +230,44 @@ export function ContestWizardClient({
             borderRadius: "var(--radius)",
           }}
         >
-          <div>
-            <label className="block text-xs font-semibold uppercase opacity-70 mb-2">
-              Total Prize Pool (USDC on Base)
-            </label>
-            <input
-              type="number"
-              value={prizePoolAmount}
-              onChange={(e) => setPrizePoolAmount(e.target.value)}
-              className="w-full border bg-transparent px-3 py-2 text-sm font-mono"
-              style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}
-            />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-semibold uppercase opacity-70 mb-2">
+                Total Prize Pool ({tokenSymbol})
+              </label>
+              <input
+                type="number"
+                value={prizePoolAmount}
+                onChange={(e) => setPrizePoolAmount(e.target.value)}
+                className="w-full border bg-transparent px-3 py-2 text-sm font-mono"
+                style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase opacity-70 mb-2">
+                Crypto Currency &amp; Network
+              </label>
+              <select
+                value={`${tokenSymbol}:${chainId}`}
+                onChange={(e) => {
+                  const [sym, cid] = e.target.value.split(":");
+                  setTokenSymbol(sym);
+                  setChainId(Number(cid));
+                }}
+                className="w-full border bg-zinc-950 px-3 py-2 text-sm"
+                style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}
+              >
+                <option value="USDT:728126428">USDT (TRC-20 Primary)</option>
+                <option value="USDT:56">USDT (BEP-20 / BNB Chain)</option>
+                <option value="USDT:1">USDT (ERC-20 / Ethereum)</option>
+                <option value="ETH:1">ETH (Ethereum)</option>
+                <option value="BNB:56">BNB (BNB Smart Chain)</option>
+                <option value="BTC:0">BTC (Bitcoin)</option>
+                <option value="TRX:728126428">TRX (TRON)</option>
+                <option value="USDC:8453">USDC (Base L2)</option>
+                <option value="SOL:101">SOL (Solana)</option>
+              </select>
+            </div>
           </div>
 
           <div className="grid grid-cols-3 gap-4">

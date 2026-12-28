@@ -364,7 +364,7 @@ export const contests = pgTable(
       precision: 18,
       scale: 6,
     }).notNull(),
-    tokenSymbol: text("token_symbol").default("USDC").notNull(),
+    tokenSymbol: text("token_symbol").default("USDT").notNull(),
     chainId: integer("chain_id").notNull(),
     escrowMethod: escrowMethodEnum("escrow_method").notNull(),
     escrowContractAddress: text("escrow_contract_address"),
