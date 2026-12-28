@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { socialPosts } from "@/db/schema";
 import { ExploreClient } from "./ExploreClient";
 
-export default async function ExplorePage() {
+async function ExploreContent() {
   let posts = [
     {
       id: "demo-1",
@@ -50,4 +51,12 @@ export default async function ExplorePage() {
   }
 
   return <ExploreClient initialPosts={posts} />;
+}
+
+export default function ExplorePage() {
+  return (
+    <Suspense fallback={<div className="p-12 text-center text-sm opacity-70">Loading Explore...</div>}>
+      <ExploreContent />
+    </Suspense>
+  );
 }

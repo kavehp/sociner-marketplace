@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { auditLogs } from "@/db/schema";
 import { OpsClient } from "./OpsClient";
 
-export default async function AdminOpsPage() {
+async function OpsContent() {
   let logs: Array<{
     id: string;
     action: string;
@@ -32,4 +33,12 @@ export default async function AdminOpsPage() {
   }
 
   return <OpsClient recentAuditLogs={logs} />;
+}
+
+export default function AdminOpsPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-zinc-400">Loading God-Mode Ops...</div>}>
+      <OpsContent />
+    </Suspense>
+  );
 }

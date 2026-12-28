@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { cryptoTransactions } from "@/db/schema";
 import { FinanceClient, type FinanceTxRow } from "./FinanceClient";
 
-export default async function AdminFinancePage() {
+async function FinanceContent() {
   let txs: FinanceTxRow[] = [
     {
       id: "demo-tx-1",
@@ -61,4 +62,12 @@ export default async function AdminFinancePage() {
   }
 
   return <FinanceClient initialTxs={txs} />;
+}
+
+export default function AdminFinancePage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-zinc-400">Loading Escrow & Finance...</div>}>
+      <FinanceContent />
+    </Suspense>
+  );
 }
