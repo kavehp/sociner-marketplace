@@ -35,7 +35,9 @@ export async function getAdminSession(): Promise<AdminSession> {
     headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "127.0.0.1";
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseApiKey =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+    process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   // Check Supabase auth cookie if configured
   if (supabaseUrl) {
@@ -59,13 +61,13 @@ export async function getAdminSession(): Promise<AdminSession> {
     }
 
     try {
-      const parsed = JSON.parse(authCookie.value);
+      const parsed = JSON.parse(decodeURIComponent(authCookie.value));
       const accessToken = Array.isArray(parsed) ? parsed[0] : parsed?.access_token;
-      if (accessToken && supabaseAnonKey) {
+      if (accessToken && supabaseApiKey) {
         const res = await fetch(`${supabaseUrl}/auth/v1/user`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
-            apikey: supabaseAnonKey,
+            apikey: supabaseApiKey,
           },
           cache: "no-store",
         });
