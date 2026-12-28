@@ -11,7 +11,7 @@ export default function AuthCallbackPage() {
     if (accessToken) {
       document.cookie = `sb-sociner-auth-token=${encodeURIComponent(
         JSON.stringify({ access_token: accessToken })
-      )}; path=/; max-age=3600; SameSite=Lax`;
+      )}; path=/; max-age=2592000; SameSite=Lax`;
       window.location.replace("/dashboard");
     } else {
       window.location.replace("/auth");

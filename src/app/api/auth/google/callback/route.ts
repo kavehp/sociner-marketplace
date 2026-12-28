@@ -103,12 +103,13 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  // 4. Create signed session cookie (7 days)
+  // 4. Create persistent signed session cookie (30 days)
+  const thirtyDaysSeconds = 30 * 24 * 60 * 60;
   const sessionToken = signSessionPayload({
     userId,
     email,
     name: profile.name,
-    exp: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    exp: Date.now() + thirtyDaysSeconds * 1000,
   });
 
   const res = NextResponse.redirect(new URL("/dashboard", req.url));
@@ -116,8 +117,9 @@ export async function GET(req: NextRequest) {
   res.cookies.set(SESSION_COOKIE_NAME, sessionToken, {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 7 * 24 * 60 * 60,
+    maxAge: thirtyDaysSeconds,
   });
   return res;
 }

@@ -1,17 +1,52 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Palette, Trophy, Sparkles } from "lucide-react";
 
 type UserAccountType = "DESIGNER" | "CLIENT" | "CURATOR";
 
 export default function AuthPage() {
+  const router = useRouter();
   const [selectedRole, setSelectedRole] = useState<UserAccountType>("DESIGNER");
-  const [status, setStatus] = useState<string | null>(null);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [checkingSession, setCheckingSession] = useState(true);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("sociner_preferred_role") as UserAccountType | null;
+      if (saved === "DESIGNER" || saved === "CLIENT" || saved === "CURATOR") {
+        setSelectedRole(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.authenticated) {
+          router.replace("/dashboard");
+        } else {
+          setCheckingSession(false);
+        }
+      })
+      .catch(() => setCheckingSession(false));
+  }, [router]);
+
+  const handleRoleChange = (role: UserAccountType) => {
+    setSelectedRole(role);
+    try {
+      localStorage.setItem("sociner_preferred_role", role);
+    } catch {
+      // ignore
+    }
+  };
 
   const handleGoogleLogin = () => {
-    document.cookie = `sociner_selected_role=${selectedRole}; path=/; max-age=86400; SameSite=Lax`;
+    const maxAge = rememberMe ? 30 * 24 * 60 * 60 : 86400;
+    document.cookie = `sociner_selected_role=${selectedRole}; path=/; max-age=${maxAge}; SameSite=Lax`;
     window.location.href = "/api/auth/google";
   };
 
@@ -41,6 +76,14 @@ export default function AuthPage() {
     },
   ];
 
+  if (checkingSession) {
+    return (
+      <main className="min-h-screen flex items-center justify-center px-4 text-sm opacity-75">
+        Checking saved session...
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen flex items-center justify-center px-4 py-12">
       <div
@@ -65,11 +108,13 @@ export default function AuthPage() {
               <button
                 key={r.id}
                 type="button"
-                onClick={() => setSelectedRole(r.id)}
+                onClick={() => handleRoleChange(r.id)}
                 className="border p-3 text-left transition"
                 style={{
                   borderColor: active ? "var(--primary)" : "var(--border)",
-                  backgroundColor: active ? "color-mix(in srgb, var(--primary) 15%, transparent)" : "transparent",
+                  backgroundColor: active
+                    ? "color-mix(in srgb, var(--primary) 15%, transparent)"
+                    : "transparent",
                   borderRadius: "var(--radius)",
                 }}
               >
@@ -81,11 +126,15 @@ export default function AuthPage() {
           })}
         </div>
 
-        {status && (
-          <div className="rounded border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200">
-            {status}
-          </div>
-        )}
+        <label className="flex items-center gap-2.5 text-xs opacity-85 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
+            className="h-4 w-4 rounded"
+          />
+          Keep me signed in on this browser (30 days)
+        </label>
 
         <button
           type="button"
