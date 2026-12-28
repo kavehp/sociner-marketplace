@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { desc } from "drizzle-orm";
+import { db } from "@/db";
+import { contests } from "@/db/schema";
+import { Trophy, Plus } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+
+export default async function ContestsListPage() {
+  const rows = db
+    ? await db.select().from(contests).orderBy(desc(contests.createdAt)).limit(24).catch(() => [])
+    : [];
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 py-12 space-y-8">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Active Design Contests</h1>
+          <p className="mt-1 text-sm opacity-75">
+            Guaranteed crypto prize pools locked in L2 smart contracts or platform escrow.
+          </p>
+        </div>
+        <Link
+          href="/contests/new"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold"
+          style={{
+            backgroundColor: "var(--primary)",
+            color: "var(--primary-foreground)",
+            borderRadius: "var(--radius)",
+          }}
+        >
+          <Plus className="h-4 w-4" /> Launch Contest
+        </Link>
+      </div>
+
+      {rows.length === 0 ? (
+        <div
+          className="border p-10 text-center text-sm opacity-75"
+          style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}
+        >
+          No contests in database yet. Click <strong>Launch Contest</strong> to create the first one!
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-3">
+          {rows.map((c) => (
+            <div
+              key={c.id}
+              className="border p-6 space-y-4"
+              style={{
+                backgroundColor: "var(--card)",
+                borderColor: "var(--border)",
+                borderRadius: "var(--radius)",
+              }}
+            >
+              <div className="flex items-center justify-between text-xs opacity-70">
+                <span>{c.status}</span>
+                <span>{c.isBlind ? "Blind" : "Open"}</span>
+              </div>
+              <h2 className="text-lg font-semibold">{c.title}</h2>
+              <div className="flex items-center gap-1.5 font-bold" style={{ color: "var(--accent)" }}>
+                <Trophy className="h-4 w-4" /> {c.prizePoolAmount} {c.tokenSymbol}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
