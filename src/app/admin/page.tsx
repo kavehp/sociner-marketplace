@@ -1,11 +1,23 @@
 import Link from "next/link";
-import { Palette, Blocks, Cpu, ShieldAlert, ArrowRight } from "lucide-react";
+import { Palette, Blocks, Cpu, ShieldAlert, ArrowRight, Users, Trophy, Coins } from "lucide-react";
 import { getPlatformConfig } from "@/modules/config-engine/loader";
 
 export default async function AdminOverviewPage() {
   const config = await getPlatformConfig();
 
   const cards = [
+    {
+      title: "Users Control",
+      desc: "View all registered users, manage roles, verification badges, bans & impersonation.",
+      href: "/admin/users",
+      icon: Users,
+    },
+    {
+      title: "Contests Control",
+      desc: "Inspect all contests, override lifecycle statuses, and toggle Blind Mode.",
+      href: "/admin/contests",
+      icon: Trophy,
+    },
     {
       title: "Live Appearance & Menus",
       desc: `Active Preset: ${config.tokens.name} (${config.tokens.cardStyle} cards, ${config.tokens.borderRadius} radius)`,
@@ -23,6 +35,12 @@ export default async function AdminOverviewPage() {
       desc: `${config.categories.length} categories, ${config.networks.length} crypto networks, ${config.flags.length} feature flags.`,
       href: "/admin/engine",
       icon: Cpu,
+    },
+    {
+      title: "Escrow & Finance",
+      desc: "Monitor crypto transactions, explorer links & one-click dispute resolution.",
+      href: "/admin/finance",
+      icon: Coins,
     },
     {
       title: "God-Mode Operations",

@@ -10,6 +10,8 @@ import {
   ArrowLeft,
   UserCheck,
   Coins,
+  Users,
+  Trophy,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +55,8 @@ export default function AdminLayout({
 }) {
   const navItems = [
     { href: "/admin", label: "Overview", icon: LayoutDashboard },
+    { href: "/admin/users", label: "Users", icon: Users },
+    { href: "/admin/contests", label: "Contests", icon: Trophy },
     { href: "/admin/appearance", label: "Appearance", icon: Palette },
     { href: "/admin/studio", label: "Visual Studio", icon: Blocks },
     { href: "/admin/engine", label: "Engine & Rules", icon: Cpu },

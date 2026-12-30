@@ -14,6 +14,8 @@ import {
   rolesPermissions,
   webhookSubscriptions,
   walletBlacklist,
+  users,
+  contests,
 } from "@/db/schema";
 import {
   CACHE_TAGS,
@@ -605,6 +607,86 @@ export async function stopImpersonationAction() {
     impersonatedUserId: session.impersonatedUserId,
     action: "STOP_IMPERSONATION",
     targetTable: "users",
+    ipAddress: session.ipAddress,
+  });
+
+  return { ok: true };
+}
+
+// ============================================================================
+// 5. USERS & CONTESTS CONTROL ACTIONS (/admin/users & /admin/contests)
+// ============================================================================
+
+export async function updateUserControlAction(input: {
+  userId: string;
+  role: "USER" | "DESIGNER" | "CLIENT" | "MODERATOR" | "ADMIN" | "SUPER_ADMIN";
+  isVerified: boolean;
+  isBanned: boolean;
+}) {
+  const session = await requirePermission("users:write");
+  if (!db) return { ok: false, error: "DATABASE_URL not configured" };
+
+  await db
+    .update(users)
+    .set({
+      role: input.role,
+      isVerified: input.isVerified,
+      isBanned: input.isBanned,
+      updatedAt: new Date(),
+    })
+    .where(eq(users.id, input.userId));
+
+  await writeAuditLog({
+    actorId: session.userId,
+    impersonatedUserId: session.impersonatedUserId,
+    action: "UPDATE_USER_CONTROL",
+    targetTable: "users",
+    targetId: input.userId,
+    afterState: {
+      role: input.role,
+      isVerified: input.isVerified,
+      isBanned: input.isBanned,
+    },
+    ipAddress: session.ipAddress,
+  });
+
+  return { ok: true };
+}
+
+export async function updateContestControlAction(input: {
+  contestId: string;
+  status:
+    | "DRAFT"
+    | "PENDING_ESCROW"
+    | "ACTIVE"
+    | "JUDGING"
+    | "COMPLETED"
+    | "CANCELLED"
+    | "DISPUTED";
+  isBlind: boolean;
+}) {
+  const session = await requirePermission("contests:write");
+  if (!db) return { ok: false, error: "DATABASE_URL not configured" };
+
+  await db
+    .update(contests)
+    .set({
+      status: input.status,
+      isBlind: input.isBlind,
+      updatedAt: new Date(),
+    })
+    .where(eq(contests.id, input.contestId));
+
+  await writeAuditLog({
+    actorId: session.userId,
+    impersonatedUserId: session.impersonatedUserId,
+    action: "UPDATE_CONTEST_CONTROL",
+    targetTable: "contests",
+    targetId: input.contestId,
+    afterState: {
+      status: input.status,
+      isBlind: input.isBlind,
+    },
     ipAddress: session.ipAddress,
   });
 
