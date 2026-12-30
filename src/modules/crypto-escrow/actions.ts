@@ -80,6 +80,10 @@ export async function verifyOnChainDepositAction(input: {
     chainId: input.chainId,
     tokenSymbol: input.tokenSymbol,
     amount: input.amount,
+    fromAddress: receipt.from,
+    toAddress: receipt.to ?? null,
+    blockNumber: Number(receipt.blockNumber),
+    confirmations: 1,
     txHash: input.txHash,
     status: "CONFIRMED",
   });

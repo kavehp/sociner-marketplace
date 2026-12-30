@@ -47,9 +47,10 @@ export default async function ContestsListPage() {
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
             {rows.map((c) => (
-              <div
+              <Link
                 key={c.id}
-                className="border p-6 space-y-4"
+                href={`/contests/${c.slug}`}
+                className="block border p-6 space-y-4 transition hover:translate-y-[-2px]"
                 style={{
                   backgroundColor: "var(--card)",
                   borderColor: "var(--border)",
@@ -62,9 +63,9 @@ export default async function ContestsListPage() {
                 </div>
                 <h2 className="text-lg font-semibold">{c.title}</h2>
                 <div className="flex items-center gap-1.5 font-bold" style={{ color: "var(--accent)" }}>
-                  <Trophy className="h-4 w-4" /> {c.prizePoolAmount} {c.tokenSymbol}
+                  <Trophy className="h-4 w-4" /> {Number(c.prizePoolAmount).toLocaleString()} {c.tokenSymbol}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

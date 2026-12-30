@@ -463,6 +463,10 @@ export const cryptoTransactions = pgTable(
     chainId: integer("chain_id").notNull(),
     tokenSymbol: text("token_symbol").notNull(),
     amount: numeric("amount", { precision: 18, scale: 6 }).notNull(),
+    fromAddress: text("from_address"),
+    toAddress: text("to_address"),
+    blockNumber: integer("block_number"),
+    confirmations: integer("confirmations").default(0).notNull(),
     txHash: text("tx_hash").unique(),
     externalReferenceId: text("external_reference_id"), // For Exchange Deposit Webhooks
     status: cryptoTxStatusEnum("status").default("PENDING").notNull(),
