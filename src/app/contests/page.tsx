@@ -1,16 +1,35 @@
 import Link from "next/link";
-import { desc } from "drizzle-orm";
+import { desc, inArray, or, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { contests } from "@/db/schema";
-import { Trophy, Plus } from "lucide-react";
+import { getAdminSession } from "@/modules/admin-control/auth";
+import { Trophy, Plus, EyeOff } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
 
 export default async function ContestsListPage() {
+  const session = await getAdminSession();
+  const isSuperAdmin = session.role === "SUPER_ADMIN";
+
   const rows = db
-    ? await db.select().from(contests).orderBy(desc(contests.createdAt)).limit(24).catch(() => [])
+    ? await db
+        .select()
+        .from(contests)
+        .where(
+          isSuperAdmin
+            ? undefined
+            : session.userId
+              ? or(
+                  inArray(contests.status, ["ACTIVE", "JUDGING", "COMPLETED"]),
+                  eq(contests.clientId, session.userId)
+                )
+              : inArray(contests.status, ["ACTIVE", "JUDGING", "COMPLETED"])
+        )
+        .orderBy(desc(contests.createdAt))
+        .limit(24)
+        .catch(() => [])
     : [];
 
   return (
@@ -42,7 +61,7 @@ export default async function ContestsListPage() {
             className="border p-10 text-center text-sm opacity-75"
             style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}
           >
-            No contests in database yet. Click <strong>Launch Contest</strong> to create the first one!
+            No active contests yet. Click <strong>Launch Contest</strong> to create the first one!
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
@@ -59,7 +78,10 @@ export default async function ContestsListPage() {
               >
                 <div className="flex items-center justify-between text-xs opacity-70">
                   <span>{c.status}</span>
-                  <span>{c.isBlind ? "Blind" : "Open"}</span>
+                  <span className="inline-flex items-center gap-1">
+                    {c.isBlind && <EyeOff className="h-3 w-3" />}
+                    {c.isBlind ? "Blind" : "Open"}
+                  </span>
                 </div>
                 <h2 className="text-lg font-semibold">{c.title}</h2>
                 <div className="flex items-center gap-1.5 font-bold" style={{ color: "var(--accent)" }}>

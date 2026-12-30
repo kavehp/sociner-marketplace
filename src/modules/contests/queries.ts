@@ -1,17 +1,38 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, ne, or } from "drizzle-orm";
 import { db } from "@/db";
 import { contests, submissions } from "@/db/schema";
 
+export interface PublicSubmissionItem {
+  id: string;
+  contestId: string;
+  designerId: string;
+  title: string;
+  description: string;
+  publicPreviewKey: string;
+  fileExtension: string;
+  status: "SUBMITTED" | "SHORTLISTED" | "WINNER" | "RUNNER_UP" | "ELIMINATED";
+  rank: number | null;
+  likesCount: number;
+  createdAt: Date;
+}
+
 /**
- * Fetches submissions for a contest with strict Blind Contest Enforcement:
- * If contest.isBlind === true and contest is not COMPLETED,
- * designers only see their own submissions (clients see all).
+ * Role-based Submission Visibility Guard:
+ * - Guest (viewerUserId === null): returns [] (prevents unauthenticated scraping; must sign in).
+ * - Super Admin (isSuperAdmin === true): sees ALL submissions (including Blind & ELIMINATED).
+ * - Contest Host (contest.clientId === viewerUserId): sees all non-ELIMINATED submissions (even in Blind Mode).
+ * - Designer:
+ *   - If contest.isBlind && contest.status !== "COMPLETED": sees ONLY their own submissions.
+ *   - Otherwise: sees all non-ELIMINATED submissions + their own ELIMINATED submissions.
+ * Note: Never selects `privateSourceKey` to prevent leaking private R2 keys.
  */
 export async function getContestSubmissions(
   contestId: string,
-  viewerUserId: string | null
-) {
+  viewerUserId: string | null,
+  isSuperAdmin = false
+): Promise<PublicSubmissionItem[]> {
   if (!db) return [];
+  if (!viewerUserId && !isSuperAdmin) return [];
 
   const [contest] = await db
     .select()
@@ -21,26 +42,57 @@ export async function getContestSubmissions(
 
   if (!contest) return [];
 
+  const baseSelect = {
+    id: submissions.id,
+    contestId: submissions.contestId,
+    designerId: submissions.designerId,
+    title: submissions.title,
+    description: submissions.description,
+    publicPreviewKey: submissions.publicPreviewKey,
+    fileExtension: submissions.fileExtension,
+    status: submissions.status,
+    rank: submissions.rank,
+    likesCount: submissions.likesCount,
+    createdAt: submissions.createdAt,
+  };
+
+  if (isSuperAdmin) {
+    return db
+      .select(baseSelect)
+      .from(submissions)
+      .where(eq(submissions.contestId, contestId))
+      .orderBy(desc(submissions.createdAt));
+  }
+
   const isClient = viewerUserId !== null && contest.clientId === viewerUserId;
   const isCompleted = contest.status === "COMPLETED";
 
+  // Blind Mode: designers only see their own submissions until COMPLETED
   if (contest.isBlind && !isCompleted && !isClient) {
-    if (!viewerUserId) return [];
     return db
-      .select()
+      .select(baseSelect)
       .from(submissions)
       .where(
         and(
           eq(submissions.contestId, contestId),
-          eq(submissions.designerId, viewerUserId)
+          eq(submissions.designerId, viewerUserId!)
         )
       )
       .orderBy(desc(submissions.createdAt));
   }
 
+  // Open Contest or Contest Host: hide ELIMINATED entries from other users
   return db
-    .select()
+    .select(baseSelect)
     .from(submissions)
-    .where(eq(submissions.contestId, contestId))
+    .where(
+      and(
+        eq(submissions.contestId, contestId),
+        or(
+          ne(submissions.status, "ELIMINATED"),
+          eq(submissions.designerId, viewerUserId!)
+        )
+      )
+    )
     .orderBy(desc(submissions.createdAt));
 }

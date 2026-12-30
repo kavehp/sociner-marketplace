@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
-import { EyeOff, Lock, Trophy, ArrowLeft, ShieldCheck } from "lucide-react";
+import { EyeOff, Lock, Trophy, ArrowLeft, ShieldCheck, LogIn } from "lucide-react";
 import { db } from "@/db";
 import { contests } from "@/db/schema";
 import { getAdminSession } from "@/modules/admin-control/auth";
@@ -29,9 +29,20 @@ export default async function ContestDetailPage({
 
   const session = await getAdminSession();
   const isSuperAdmin = session.role === "SUPER_ADMIN";
-  const visibleSubmissions = isSuperAdmin
-    ? await getContestSubmissions(contest.id, contest.clientId)
-    : await getContestSubmissions(contest.id, session.userId || null);
+  const isAuthenticated = Boolean(session.userId);
+  const isClient = isAuthenticated && contest.clientId === session.userId;
+
+  // Hide DRAFT / PENDING_ESCROW / CANCELLED contests from unauthorized viewers
+  const isPublicStatus = ["ACTIVE", "JUDGING", "COMPLETED"].includes(contest.status);
+  if (!isPublicStatus && !isSuperAdmin && !isClient) {
+    notFound();
+  }
+
+  const visibleSubmissions = await getContestSubmissions(
+    contest.id,
+    session.userId || null,
+    isSuperAdmin
+  );
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -62,8 +73,21 @@ export default async function ContestDetailPage({
                   {contest.status}
                 </span>
                 {contest.isBlind && (
-                  <span className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 opacity-80" style={{ borderColor: "var(--border)" }}>
+                  <span
+                    className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 opacity-80"
+                    style={{ borderColor: "var(--border)" }}
+                  >
                     <EyeOff className="h-3 w-3" /> Blind Contest
+                  </span>
+                )}
+                {isSuperAdmin && (
+                  <span className="rounded-full border border-indigo-500/40 bg-indigo-500/10 px-2.5 py-0.5 font-semibold text-indigo-300">
+                    SUPER_ADMIN VIEW
+                  </span>
+                )}
+                {isClient && (
+                  <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 font-semibold text-emerald-300">
+                    CONTEST HOST
                   </span>
                 )}
               </div>
@@ -71,7 +95,10 @@ export default async function ContestDetailPage({
             </div>
 
             <div className="text-left sm:text-right">
-              <div className="inline-flex items-center gap-1.5 text-2xl font-extrabold" style={{ color: "var(--accent)" }}>
+              <div
+                className="inline-flex items-center gap-1.5 text-2xl font-extrabold"
+                style={{ color: "var(--accent)" }}
+              >
                 <Trophy className="h-6 w-6" />
                 {Number(contest.prizePoolAmount).toLocaleString()} {contest.tokenSymbol}
               </div>
@@ -85,11 +112,11 @@ export default async function ContestDetailPage({
         </section>
 
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold">
-              Submissions ({visibleSubmissions.length})
+              Submissions {isAuthenticated || isSuperAdmin ? `(${visibleSubmissions.length})` : ""}
             </h2>
-            {contest.isBlind && !isSuperAdmin && contest.status !== "COMPLETED" && (
+            {contest.isBlind && !isSuperAdmin && !isClient && contest.status !== "COMPLETED" && (
               <span className="inline-flex items-center gap-1.5 text-xs opacity-75">
                 <ShieldCheck className="h-4 w-4" style={{ color: "var(--accent)" }} />
                 Blind Mode active: only your own entries are visible until contest ends.
@@ -97,13 +124,41 @@ export default async function ContestDetailPage({
             )}
           </div>
 
-          {visibleSubmissions.length === 0 ? (
+          {!isAuthenticated && !isSuperAdmin ? (
+            <div
+              className="border p-8 text-center space-y-4"
+              style={{
+                backgroundColor: "var(--card)",
+                borderColor: "var(--border)",
+                borderRadius: "var(--radius)",
+              }}
+            >
+              <Lock className="mx-auto h-8 w-8 opacity-70" />
+              <div className="space-y-1">
+                <h3 className="font-semibold">Sign in to view contest submissions</h3>
+                <p className="text-xs opacity-75">
+                  To protect designer IP and prevent unauthorized scraping, please sign in with your Sociner account.
+                </p>
+              </div>
+              <Link
+                href="/auth"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold"
+                style={{
+                  backgroundColor: "var(--primary)",
+                  color: "var(--primary-foreground)",
+                  borderRadius: "var(--radius)",
+                }}
+              >
+                <LogIn className="h-4 w-4" /> Sign In / Sign Up
+              </Link>
+            </div>
+          ) : visibleSubmissions.length === 0 ? (
             <div
               className="border p-8 text-center text-sm opacity-75"
               style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}
             >
               {contest.isBlind
-                ? "Submissions are hidden in Blind Mode. Sign in as the contest host, designer, or Super Admin to view entries."
+                ? "Blind Mode is active — no entries submitted by your account yet."
                 : "No submissions uploaded yet."}
             </div>
           ) : (

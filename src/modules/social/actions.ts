@@ -56,6 +56,9 @@ export async function publishToExploreAction(input: {
   priceUsdc?: string;
 }) {
   const session = await getAdminSession();
+  if (!session.userId) {
+    return { ok: false, error: "Unauthorized: please sign in first." };
+  }
   const content =
     input.mode === "STORE"
       ? `[READY-MADE STORE • ${input.priceUsdc ?? "150"} USDT] ${input.title}`

@@ -14,6 +14,9 @@ import { createWatermarkedPreview, sanitizeSvg } from "./watermark";
 
 export async function submitDesignEntryAction(formData: FormData) {
   const session = await getAdminSession();
+  if (!session.userId) {
+    return { ok: false, error: "Unauthorized: please sign in first." };
+  }
   const contestId = String(formData.get("contestId") ?? "");
   const title = String(formData.get("title") ?? "Untitled Entry");
   const description = String(formData.get("description") ?? "");
