@@ -16,6 +16,7 @@ import {
   walletBlacklist,
   users,
   contests,
+  submissions,
 } from "@/db/schema";
 import {
   CACHE_TAGS,
@@ -691,4 +692,71 @@ export async function updateContestControlAction(input: {
   });
 
   return { ok: true };
+}
+
+export async function moderateSubmissionAction(input: {
+  submissionId: string;
+  status: "SUBMITTED" | "SHORTLISTED" | "WINNER" | "RUNNER_UP" | "ELIMINATED";
+  rank: number | null;
+}) {
+  const session = await requirePermission("contests:moderate");
+  if (!db) return { ok: false, error: "DATABASE_URL not configured" };
+
+  await db
+    .update(submissions)
+    .set({
+      status: input.status,
+      rank: input.rank,
+    })
+    .where(eq(submissions.id, input.submissionId));
+
+  await writeAuditLog({
+    actorId: session.userId,
+    impersonatedUserId: session.impersonatedUserId,
+    action: "MODERATE_SUBMISSION",
+    targetTable: "submissions",
+    targetId: input.submissionId,
+    afterState: { status: input.status, rank: input.rank },
+    ipAddress: session.ipAddress,
+  });
+
+  return { ok: true };
+}
+
+export async function extendContestDeadlineAction(input: {
+  contestId: string;
+  extraHours: number;
+}) {
+  const session = await requirePermission("contests:write");
+  if (!db) return { ok: false, error: "DATABASE_URL not configured" };
+
+  const [existing] = await db
+    .select()
+    .from(contests)
+    .where(eq(contests.id, input.contestId))
+    .limit(1);
+
+  if (!existing) return { ok: false, error: "Contest not found" };
+
+  const newEndsAt = new Date(
+    Math.max(existing.endsAt.getTime(), Date.now()) + input.extraHours * 60 * 60 * 1000
+  );
+
+  await db
+    .update(contests)
+    .set({ endsAt: newEndsAt, updatedAt: new Date() })
+    .where(eq(contests.id, input.contestId));
+
+  await writeAuditLog({
+    actorId: session.userId,
+    impersonatedUserId: session.impersonatedUserId,
+    action: "EXTEND_CONTEST_DEADLINE",
+    targetTable: "contests",
+    targetId: input.contestId,
+    beforeState: { endsAt: existing.endsAt.toISOString() },
+    afterState: { endsAt: newEndsAt.toISOString(), extraHours: input.extraHours },
+    ipAddress: session.ipAddress,
+  });
+
+  return { ok: true, newEndsAt: newEndsAt.toISOString() };
 }
