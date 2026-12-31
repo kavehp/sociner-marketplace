@@ -2,7 +2,10 @@
 
 import type { Config } from "@puckeditor/core";
 import Link from "next/link";
-import { ShieldCheck, Sparkles, Trophy, Zap, ArrowRight, Lock, Layers, Heart } from "lucide-react";
+import { ShieldCheck, Zap, ArrowRight, Layers, Heart } from "lucide-react";
+import { SocinerLogo } from "@/components/brand/SocinerLogo";
+import { StatusBadge } from "@/components/brand/StatusBadge";
+import { CryptoMetric } from "@/components/brand/CryptoMetric";
 
 type HeroProps = {
   badge: string;
@@ -85,7 +88,7 @@ export const puckConfig: Config<SocinerPuckProps> = {
           label: "Hero Image",
           render: ({ value, onChange }) => (
             <div className="space-y-2">
-              <label className="flex cursor-pointer items-center justify-center rounded border border-dashed border-zinc-400 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-100">
+              <label className="flex cursor-pointer items-center justify-center rounded-md border border-dashed border-zinc-400 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-100">
                 {value ? "Change Image" : "Upload Image"}
                 <input
                   type="file"
@@ -112,7 +115,7 @@ export const puckConfig: Config<SocinerPuckProps> = {
                   <img
                     src={value}
                     alt="Preview"
-                    className="h-12 w-20 rounded object-cover border"
+                    className="h-12 w-20 rounded-md object-cover border"
                   />
                   <button
                     type="button"
@@ -172,10 +175,10 @@ export const puckConfig: Config<SocinerPuckProps> = {
         },
       },
       defaultProps: {
-        badge: "100% ON-CHAIN & CEX ESCROW",
-        title: "Design Contests Powered by Instant Crypto Escrow",
+        badge: "ESCROW LOCKED",
+        title: "Craft without borders. Value without waste.",
         subtitle:
-          "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDT, ETH, BTC, TRON & BNB.",
+          "Launch trustless design bounties, discover independent brand & UI designers, and settle split-pool prizes in USDT, ETH, BTC, TRON & BNB.",
         primaryCtaLabel: "Launch a Contest",
         primaryCtaHref: "/contests/new",
         secondaryCtaLabel: "Explore Active Pools",
@@ -206,10 +209,10 @@ export const puckConfig: Config<SocinerPuckProps> = {
       }) => {
         const padClass =
           paddingY === "compact"
-            ? "py-12 md:py-16"
+            ? "py-14 md:py-20"
             : paddingY === "spacious"
               ? "py-24 md:py-36"
-              : "py-16 md:py-24";
+              : "py-20 md:py-28";
 
         const alignClass = `${mobileAlignment === "left" ? "text-left items-start" : "text-center items-center"} ${
           desktopAlignment === "left" ? "md:text-left md:items-start" : "md:text-center md:items-center"
@@ -223,27 +226,33 @@ export const puckConfig: Config<SocinerPuckProps> = {
         const isSplit = hasImage && (imagePosition === "left" || imagePosition === "right");
 
         return (
-          <section className={`relative overflow-hidden px-4 sm:px-6 ${padClass}`}>
+          <section
+            className={`relative overflow-hidden border-b px-4 sm:px-6 ${padClass}`}
+            style={{ borderColor: "var(--border)" }}
+          >
             {hasImage && imagePosition === "background" && (
               <div className="absolute inset-0 -z-10">
                 <img
                   src={imageUrl}
                   alt={imageAlt || title}
-                  className={`h-full w-full opacity-25 ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                  className={`h-full w-full opacity-20 ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-[#09090B]/70" />
               </div>
             )}
 
             <div
               className={`mx-auto max-w-6xl ${
                 isSplit
-                  ? "grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12"
+                  ? "grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14"
                   : "flex flex-col items-center"
               }`}
             >
               {hasImage && imagePosition === "top" && (
-                <div className="mb-8 w-full max-w-3xl overflow-hidden border" style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}>
+                <div
+                  className="mb-8 w-full max-w-3xl overflow-hidden rounded-md border"
+                  style={{ borderColor: "var(--border)" }}
+                >
                   <img
                     src={imageUrl}
                     alt={imageAlt || title}
@@ -253,7 +262,10 @@ export const puckConfig: Config<SocinerPuckProps> = {
               )}
 
               {isSplit && imagePosition === "left" && (
-                <div className="overflow-hidden border" style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}>
+                <div
+                  className="overflow-hidden rounded-md border"
+                  style={{ borderColor: "var(--border)" }}
+                >
                   <img
                     src={imageUrl}
                     alt={imageAlt || title}
@@ -262,29 +274,30 @@ export const puckConfig: Config<SocinerPuckProps> = {
                 </div>
               )}
 
-              <div className={`flex flex-col space-y-5 ${isSplit ? "" : "max-w-4xl"} ${alignClass}`}>
-                <span
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider uppercase"
-                  style={{ borderColor: "var(--border)", color: "var(--accent)" }}
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {badge}
-                </span>
+              <div className={`flex flex-col space-y-6 ${isSplit ? "" : "max-w-4xl"} ${alignClass}`}>
+                <div className="flex items-center gap-3">
+                  <SocinerLogo variant="animated" size={24} showWordmark={false} />
+                  <StatusBadge variant="escrow-locked" label={badge || "ESCROW LOCKED"} />
+                </div>
                 <h1
-                  className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
-                  style={{ fontFamily: "var(--font-heading)" }}
+                  className="text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+                  style={{ fontFamily: "var(--font-heading)", letterSpacing: "-0.025em" }}
                 >
                   {title}
                 </h1>
-                <p className="max-w-2xl text-base opacity-80 sm:text-lg">{subtitle}</p>
+                <p
+                  className="max-w-2xl text-base sm:text-lg leading-relaxed"
+                  style={{ color: "var(--muted-foreground)" }}
+                >
+                  {subtitle}
+                </p>
                 <div className={`flex flex-wrap gap-3 pt-2 ${ctaJustify}`}>
                   <Link
                     href={primaryCtaHref || "#"}
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold transition hover:opacity-90"
+                    className="inline-flex h-11 items-center gap-2 rounded-md px-6 text-sm font-semibold transition-opacity hover:opacity-90"
                     style={{
                       backgroundColor: "var(--primary)",
                       color: "var(--primary-foreground)",
-                      borderRadius: "var(--radius)",
                     }}
                   >
                     {primaryCtaLabel}
@@ -292,10 +305,10 @@ export const puckConfig: Config<SocinerPuckProps> = {
                   </Link>
                   <Link
                     href={secondaryCtaHref || "#"}
-                    className="inline-flex items-center gap-2 border px-6 py-3 text-sm font-semibold transition hover:opacity-80"
+                    className="inline-flex h-11 items-center gap-2 rounded-md border px-6 text-sm font-medium transition-colors hover:border-[#3F3F46]"
                     style={{
                       borderColor: "var(--border)",
-                      borderRadius: "var(--radius)",
+                      backgroundColor: "var(--card)",
                     }}
                   >
                     {secondaryCtaLabel}
@@ -304,7 +317,10 @@ export const puckConfig: Config<SocinerPuckProps> = {
               </div>
 
               {isSplit && imagePosition === "right" && (
-                <div className="overflow-hidden border" style={{ borderColor: "var(--border)", borderRadius: "var(--radius)" }}>
+                <div
+                  className="overflow-hidden rounded-md border"
+                  style={{ borderColor: "var(--border)" }}
+                >
                   <img
                     src={imageUrl}
                     alt={imageAlt || title}
@@ -349,13 +365,12 @@ export const puckConfig: Config<SocinerPuckProps> = {
         stat4Label,
         stat4Value,
       }) => (
-        <section className="mx-auto max-w-6xl px-6 py-8">
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
           <div
-            className="grid grid-cols-2 gap-6 border p-8 md:grid-cols-4"
+            className="grid grid-cols-2 divide-y md:grid-cols-4 md:divide-y-0 md:divide-x rounded-md border"
             style={{
               backgroundColor: "var(--card)",
               borderColor: "var(--border)",
-              borderRadius: "var(--radius)",
             }}
           >
             {[
@@ -364,11 +379,20 @@ export const puckConfig: Config<SocinerPuckProps> = {
               { label: stat3Label, value: stat3Value },
               { label: stat4Label, value: stat4Value },
             ].map((s, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-2xl font-bold sm:text-3xl" style={{ color: "var(--accent)" }}>
+              <div
+                key={idx}
+                className="p-6 text-center"
+                style={{ borderColor: "var(--border)" }}
+              >
+                <div className="font-tech text-2xl font-medium sm:text-3xl" style={{ color: "#10B981" }}>
                   {s.value}
                 </div>
-                <div className="mt-1 text-xs uppercase tracking-wider opacity-70">{s.label}</div>
+                <div
+                  className="mt-1.5 text-[11px] uppercase tracking-wider"
+                  style={{ color: "var(--muted-foreground)" }}
+                >
+                  {s.label}
+                </div>
               </div>
             ))}
           </div>
@@ -391,60 +415,76 @@ export const puckConfig: Config<SocinerPuckProps> = {
         const sampleContests = [
           {
             title: "DeFi Yield Aggregator Brand & UI Kit",
-            prize: "2,500 USDT",
+            prize: "2,500",
+            unit: "USDT",
             chain: "TRON TRC-20",
             entries: 34,
-            ends: "3d left",
+            ends: "3d 14h left",
+            blind: false,
           },
           {
             title: "L2 Rollup Mascot & 3D Sticker Pack",
-            prize: "1,200 USDT",
+            prize: "1,200",
+            unit: "USDT",
             chain: "BNB BEP-20",
             entries: 19,
-            ends: "5d left",
+            ends: "5d 02h left",
+            blind: true,
           },
           {
             title: "Zero-Knowledge Wallet Mobile App",
-            prize: "1.5 ETH",
+            prize: "1.50",
+            unit: "ETH",
             chain: "Ethereum",
             entries: 52,
-            ends: "2d left",
+            ends: "2d 08h left",
+            blind: false,
           },
         ].slice(0, limit || 3);
 
         return (
-          <section id="contests" className="scroll-mt-24 mx-auto max-w-6xl px-6 py-16">
-            <div className="mb-10 flex items-end justify-between">
+          <section
+            id="contests"
+            className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 py-16"
+          >
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b pb-6" style={{ borderColor: "var(--border)" }}>
               <div>
-                <h2 className="text-3xl font-bold">{heading}</h2>
-                <p className="mt-2 opacity-75">{subheading}</p>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{heading}</h2>
+                <p className="mt-2 text-sm" style={{ color: "var(--muted-foreground)" }}>
+                  {subheading}
+                </p>
               </div>
+              <Link
+                href="/contests"
+                className="text-xs font-medium hover:underline"
+                style={{ color: "#10B981" }}
+              >
+                View all contests →
+              </Link>
             </div>
             <div className="grid gap-6 md:grid-cols-3">
               {sampleContests.map((c, i) => (
                 <div
                   key={i}
-                  className="flex flex-col justify-between border p-6 transition hover:translate-y-[-2px]"
+                  className="flex flex-col justify-between rounded-md border p-6 transition-colors hover:border-[#3F3F46]"
                   style={{
                     backgroundColor: "var(--card)",
                     borderColor: "var(--border)",
-                    borderRadius: "var(--radius)",
                   }}
                 >
-                  <div>
-                    <div className="flex items-center justify-between text-xs opacity-70">
-                      <span className="inline-flex items-center gap-1 font-medium">
-                        <Lock className="h-3 w-3" /> {c.chain} Escrow
-                      </span>
-                      <span>{c.ends}</span>
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <StatusBadge variant="escrow-locked" label={c.chain} />
+                      {c.blind && <StatusBadge variant="blind" />}
                     </div>
-                    <h3 className="mt-3 text-lg font-semibold">{c.title}</h3>
+                    <h3 className="text-base font-semibold leading-snug">{c.title}</h3>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t pt-4" style={{ borderColor: "var(--border)" }}>
-                    <span className="inline-flex items-center gap-1.5 font-bold" style={{ color: "var(--accent)" }}>
-                      <Trophy className="h-4 w-4" /> {c.prize}
-                    </span>
-                    <span className="text-xs opacity-70">{c.entries} entries</span>
+                  <div
+                    className="mt-6 flex items-center justify-between border-t pt-4"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    <CryptoMetric type="amount" value={c.prize} unit={c.unit} className="text-base" />
+                    <CryptoMetric type="timer" value={`${c.entries} entries · ${c.ends}`} />
                   </div>
                 </div>
               ))}
@@ -467,7 +507,7 @@ export const puckConfig: Config<SocinerPuckProps> = {
       defaultProps: {
         heading: "Dual Crypto Escrow Architecture",
         step1Title: "1. Lock Prize Pool",
-        step1Desc: "Fund via Base/Arbitrum smart contract or verified Exchange deposit.",
+        step1Desc: "Fund via smart contract or verified Exchange deposit with zero fiat friction.",
         step2Title: "2. Watermarked Submissions",
         step2Desc: "Designers upload raw sources to private R2; clients review watermarked previews.",
         step3Title: "3. Instant Split-Pool Payout",
@@ -482,28 +522,34 @@ export const puckConfig: Config<SocinerPuckProps> = {
         step3Title,
         step3Desc,
       }) => (
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="mb-10 text-center text-3xl font-bold">{heading}</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { icon: ShieldCheck, title: step1Title, desc: step1Desc },
-              { icon: Layers, title: step2Title, desc: step2Desc },
-              { icon: Zap, title: step3Title, desc: step3Desc },
-            ].map((step, i) => (
-              <div
-                key={i}
-                className="border p-6"
-                style={{
-                  backgroundColor: "var(--card)",
-                  borderColor: "var(--border)",
-                  borderRadius: "var(--radius)",
-                }}
-              >
-                <step.icon className="h-8 w-8" style={{ color: "var(--primary)" }} />
-                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm opacity-75">{step.desc}</p>
-              </div>
-            ))}
+        <section
+          className="border-y py-16 px-4 sm:px-6"
+          style={{ borderColor: "var(--border)" }}
+        >
+          <div className="mx-auto max-w-6xl">
+            <h2 className="mb-10 text-2xl sm:text-3xl font-semibold tracking-tight">{heading}</h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              {[
+                { icon: ShieldCheck, title: step1Title, desc: step1Desc },
+                { icon: Layers, title: step2Title, desc: step2Desc },
+                { icon: Zap, title: step3Title, desc: step3Desc },
+              ].map((step, i) => (
+                <div
+                  key={i}
+                  className="rounded-md border p-6 transition-colors hover:border-[#3F3F46]"
+                  style={{
+                    backgroundColor: "var(--card)",
+                    borderColor: "var(--border)",
+                  }}
+                >
+                  <step.icon className="h-6 w-6 text-[#10B981]" />
+                  <h3 className="mt-4 text-base font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
+                    {step.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ),
@@ -516,13 +562,15 @@ export const puckConfig: Config<SocinerPuckProps> = {
       },
       defaultProps: {
         heading: "Community Pulse & Design Polls",
-        subheading: "Vote on WIP concepts and follow top creators.",
+        subheading: "Craft without borders. Value without waste.",
       },
       render: ({ heading, subheading }) => (
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold">{heading}</h2>
-            <p className="mt-2 opacity-75">{subheading}</p>
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16">
+          <div className="mb-8 border-b pb-5" style={{ borderColor: "var(--border)" }}>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{heading}</h2>
+            <p className="mt-2 text-sm" style={{ color: "var(--muted-foreground)" }}>
+              {subheading}
+            </p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {[
@@ -530,32 +578,50 @@ export const puckConfig: Config<SocinerPuckProps> = {
                 author: "@studio_kael",
                 text: "Just dropped 3 logo concepts for the ZK-Wallet bounty. Which direction hits harder?",
                 likes: 128,
+                verified: true,
               },
               {
                 author: "@pixel_vortex",
-                text: "Split-pool payouts on Base settled in 4 seconds. Zero friction.",
+                text: "Split-pool payouts settled in 4 seconds. Zero friction, zero wasted WIP.",
                 likes: 94,
+                verified: true,
               },
               {
                 author: "@nova_type",
-                text: "Poll: Dark glassmorphism vs. brutalist mono for DeFi dashboards?",
+                text: "Poll: Quiet Obsidian minimalism vs. Swiss grid editorial for DeFi terminals?",
                 likes: 215,
+                verified: false,
               },
             ].map((post, i) => (
               <div
                 key={i}
-                className="border p-5"
+                className="flex flex-col justify-between rounded-md border p-5 transition-colors hover:border-[#3F3F46]"
                 style={{
                   backgroundColor: "var(--card)",
                   borderColor: "var(--border)",
-                  borderRadius: "var(--radius)",
                 }}
               >
-                <div className="text-sm font-semibold" style={{ color: "var(--accent)" }}>
-                  {post.author}
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <Link
+                      href={`/designer/${post.author.replace(/^@/, "")}`}
+                      className="font-tech text-xs font-medium hover:underline"
+                      style={{ color: "#10B981" }}
+                    >
+                      {post.author}
+                    </Link>
+                    {post.verified ? (
+                      <StatusBadge variant="verified" />
+                    ) : (
+                      <StatusBadge variant="ready-made" />
+                    )}
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed opacity-90">{post.text}</p>
                 </div>
-                <p className="mt-2 text-sm opacity-85">{post.text}</p>
-                <div className="mt-4 flex items-center gap-1.5 text-xs opacity-65">
+                <div
+                  className="font-tech mt-5 flex items-center gap-1.5 border-t pt-3 text-xs"
+                  style={{ borderColor: "var(--border)", color: "var(--muted-foreground)" }}
+                >
                   <Heart className="h-3.5 w-3.5" /> {post.likes}
                 </div>
               </div>
@@ -573,31 +639,38 @@ export const puckConfig: Config<SocinerPuckProps> = {
         buttonHref: { type: "text" },
       },
       defaultProps: {
-        title: "Ready to run your next design bounty?",
-        description: "Customize every pixel of this marketplace from the God-Mode Admin Studio.",
-        buttonLabel: "Open God-Mode Admin",
-        buttonHref: "/admin",
+        title: "Craft without borders. Value without waste.",
+        description:
+          "Launch your next design bounty in under 60 seconds with trustless crypto escrow.",
+        buttonLabel: "Launch a Contest",
+        buttonHref: "/contests/new",
       },
       render: ({ title, description, buttonLabel, buttonHref }) => (
-        <section className="mx-auto max-w-5xl px-6 py-16">
+        <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
           <div
-            className="border p-10 text-center"
+            className="rounded-md border p-10 text-center space-y-5"
             style={{
               backgroundColor: "var(--card)",
               borderColor: "var(--border)",
-              borderRadius: "var(--radius)",
             }}
           >
-            <h2 className="text-3xl font-bold">{title}</h2>
-            <p className="mx-auto mt-3 max-w-xl opacity-75">{description}</p>
-            <div className="mt-6">
+            <div className="flex justify-center">
+              <SocinerLogo variant="mark" size={36} />
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{title}</h2>
+            <p
+              className="mx-auto max-w-xl text-sm leading-relaxed"
+              style={{ color: "var(--muted-foreground)" }}
+            >
+              {description}
+            </p>
+            <div className="pt-2">
               <Link
-                href={buttonHref || "/admin"}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
+                href={buttonHref || "/contests/new"}
+                className="inline-flex h-11 items-center gap-2 rounded-md px-6 text-sm font-semibold transition-opacity hover:opacity-90"
                 style={{
                   backgroundColor: "var(--primary)",
                   color: "var(--primary-foreground)",
-                  borderRadius: "var(--radius)",
                 }}
               >
                 {buttonLabel}
