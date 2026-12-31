@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Palette, Blocks, Cpu, ShieldAlert, ArrowRight, Users, Trophy, Coins } from "lucide-react";
+import { Palette, Blocks, Cpu, ShieldAlert, ArrowRight, Users, Trophy, Coins, Sparkles } from "lucide-react";
 import { getPlatformConfig } from "@/modules/config-engine/loader";
 
 export default async function AdminOverviewPage() {
@@ -48,13 +48,19 @@ export default async function AdminOverviewPage() {
       href: "/admin/ops",
       icon: ShieldAlert,
     },
+    {
+      title: "Design System Showcase",
+      desc: "Verify Eclipse Node logos, Quiet Obsidian & Gallery White tokens, and UI primitives.",
+      href: "/design-system",
+      icon: Sparkles,
+    },
   ];
 
   return (
     <div className="max-w-5xl space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Super Admin Control Center</h1>
-        <p className="mt-2 text-sm text-zinc-400">
+        <h1 className="text-3xl font-semibold tracking-tight">Super Admin Control Center</h1>
+        <p className="mt-2 text-sm text-[#A1A1AA]">
           Every change here is persisted to PostgreSQL, logged to <code>audit_logs</code>, and
           propagated globally in milliseconds via <code>revalidateTag</code>.
         </p>
@@ -65,14 +71,14 @@ export default async function AdminOverviewPage() {
           <Link
             key={c.href}
             href={c.href}
-            className="group rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 transition hover:border-indigo-500/60 hover:bg-zinc-900"
+            className="group rounded-md border border-[#27272A] bg-[#111114] p-6 transition-colors hover:border-[#3F3F46]"
           >
             <div className="flex items-center justify-between">
-              <c.icon className="h-6 w-6 text-indigo-400" />
+              <c.icon className="h-5 w-5 text-[#10B981]" />
               <ArrowRight className="h-4 w-4 text-zinc-500 transition group-hover:translate-x-1 group-hover:text-white" />
             </div>
             <h2 className="mt-4 text-lg font-semibold text-white">{c.title}</h2>
-            <p className="mt-1.5 text-sm text-zinc-400">{c.desc}</p>
+            <p className="mt-1.5 text-sm text-[#A1A1AA]">{c.desc}</p>
           </Link>
         ))}
       </div>

@@ -12,11 +12,13 @@ import {
   Coins,
   Users,
   Trophy,
+  Sparkles,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 import { getAdminSession } from "@/modules/admin-control/auth";
 import { stopImpersonationAction } from "@/modules/admin-control/actions";
+import { SocinerLogo } from "@/components/brand/SocinerLogo";
 
 async function ImpersonationBanner() {
   const session = await getAdminSession();
@@ -62,26 +64,25 @@ export default function AdminLayout({
     { href: "/admin/engine", label: "Engine & Rules", icon: Cpu },
     { href: "/admin/finance", label: "Escrow & Finance", icon: Coins },
     { href: "/admin/ops", label: "God-Mode Ops", icon: ShieldAlert },
+    { href: "/design-system", label: "Design System", icon: Sparkles },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]">
       <Suspense fallback={null}>
         <ImpersonationBanner />
       </Suspense>
 
       <div className="flex flex-1 flex-col md:flex-row">
         {/* Mobile Admin Top Bar */}
-        <div className="flex md:hidden items-center justify-between border-b border-zinc-800 bg-zinc-900 px-4 py-3 overflow-x-auto gap-3">
-          <span className="text-sm font-extrabold text-white shrink-0">
-            SOCINER <span className="text-indigo-400">GOD</span>
-          </span>
+        <div className="flex md:hidden items-center justify-between border-b border-[#27272A] bg-[#111114] px-4 py-3 overflow-x-auto gap-3">
+          <SocinerLogo variant="mark" size={20} />
           <div className="flex items-center gap-2 text-xs">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="shrink-0 rounded bg-zinc-800 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-700"
+                className="shrink-0 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 text-zinc-200 hover:border-[#3F3F46]"
               >
                 {item.label}
               </Link>
@@ -90,28 +91,31 @@ export default function AdminLayout({
         </div>
 
         {/* Desktop Sidebar */}
-        <aside className="hidden md:flex w-64 shrink-0 border-r border-zinc-800 bg-zinc-900/50 p-5 flex-col justify-between">
+        <aside className="hidden md:flex w-64 shrink-0 border-r border-[#27272A] bg-[#111114] p-5 flex-col justify-between">
           <div>
             <div className="mb-8 flex items-center justify-between">
-              <span className="text-lg font-extrabold tracking-tight text-white">
-                SOCINER <span className="text-indigo-400">GOD-MODE</span>
-              </span>
+              <Link href="/admin" className="inline-flex items-center gap-2">
+                <SocinerLogo variant="lockup" size={22} />
+                <span className="font-tech rounded border border-[#27272A] px-1.5 py-0.5 text-[10px] text-[#10B981]">
+                  GOD
+                </span>
+              </Link>
             </div>
-            <nav className="space-y-1.5">
+            <nav className="space-y-1">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+                  className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-zinc-300 transition hover:bg-[#18181B] hover:text-white"
                 >
-                  <item.icon className="h-4 w-4 text-indigo-400" />
+                  <item.icon className="h-4 w-4 text-[#10B981]" />
                   {item.label}
                 </Link>
               ))}
             </nav>
           </div>
 
-          <div className="border-t border-zinc-800 pt-4">
+          <div className="border-t border-[#27272A] pt-4">
             <Link
               href="/"
               className="flex items-center gap-2 text-xs text-zinc-400 hover:text-white"
