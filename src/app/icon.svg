@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <style>
+    .eclipse-ring { fill: #09090B; }
+    @media (prefers-color-scheme: dark) {
+      .eclipse-ring { fill: #FAFAFA; }
+    }
+  </style>
+  <defs>
+    <mask id="sociner-favicon-mask">
+      <rect x="0" y="0" width="100" height="100" fill="white" />
+      <circle cx="60" cy="40" r="24" fill="black" />
+    </mask>
+  </defs>
+  <circle
+    cx="50"
+    cy="50"
+    r="46"
+    class="eclipse-ring"
+    mask="url(#sociner-favicon-mask)"
+  />
+  <circle cx="64" cy="36" r="10" fill="#10B981" />
+</svg>

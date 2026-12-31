@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu, X, LogOut, ShieldCheck, User } from "lucide-react";
+import { SocinerLogo } from "@/components/brand/SocinerLogo";
 
 const PUBLIC_NAV_LINKS = [
   { href: "/contests", label: "Contests" },
@@ -44,8 +45,8 @@ export function SiteHeader() {
       }}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="text-xl font-extrabold tracking-tight">
-          SOCINER
+        <Link href="/" className="inline-flex items-center">
+          <SocinerLogo variant="lockup" size={26} />
         </Link>
 
         {/* Desktop Nav */}

@@ -1,21 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { getActiveDesignTokens } from "@/modules/config-engine/loader";
+import { getPlatformConfig } from "@/modules/config-engine/loader";
+import { DEFAULT_DESIGN_TOKENS } from "@/modules/config-engine/defaults";
 import {
   buildHtmlStyleVars,
   sanitizeCustomCss,
 } from "@/modules/config-engine/css-generator";
 import { AuthHashHandler } from "@/components/AuthHashHandler";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -29,7 +41,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const tokens = await getActiveDesignTokens();
+  const config = await getPlatformConfig().catch(() => null);
+  const tokens = config?.tokens ?? DEFAULT_DESIGN_TOKENS;
   const styleVars = buildHtmlStyleVars(tokens);
   const customCss = sanitizeCustomCss(tokens.customCss);
 
@@ -37,14 +50,14 @@ export default async function RootLayout({
     <html
       lang="en"
       style={styleVars}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body
-        className="min-h-full flex flex-col"
+        className="min-h-full flex flex-col antialiased"
         style={{
           backgroundColor: "var(--background)",
           color: "var(--foreground)",
-          fontFamily: "var(--font-sans)",
+          fontFamily: "var(--font-sans), system-ui, sans-serif",
         }}
       >
         {customCss && (

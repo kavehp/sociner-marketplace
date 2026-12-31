@@ -4,11 +4,16 @@ import type { DesignTokensConfig } from "./defaults";
 /**
  * Converts active design_tokens into inline CSS custom properties
  * injected directly onto <html style={...}> for zero-flicker SSR.
+ * Avoids overwriting next/font/google CSS variables (--font-sans, --font-heading, --font-mono)
+ * unless a custom font family override is explicitly provided.
  */
 export function buildHtmlStyleVars(tokens: DesignTokensConfig): React.CSSProperties {
-  const { colorPalette, typography, borderRadius, cardStyle, gridDensity } = tokens;
+  const { colorPalette, typography, borderRadius, cardStyle, gridDensity, themePreset } = tokens;
 
-  return {
+  const isLight = themePreset === "light";
+  const mutedForeground = isLight ? "#71717A" : "#A1A1AA";
+
+  const vars: Record<string, string> = {
     "--primary": colorPalette.primary,
     "--primary-foreground": colorPalette.primaryForeground,
     "--secondary": colorPalette.secondary,
@@ -17,17 +22,27 @@ export function buildHtmlStyleVars(tokens: DesignTokensConfig): React.CSSPropert
     "--card": colorPalette.card,
     "--card-foreground": colorPalette.cardForeground,
     "--border": colorPalette.border,
+    "--muted-foreground": mutedForeground,
     "--accent": colorPalette.accent,
     "--destructive": colorPalette.destructive,
     "--radius": borderRadius,
-    "--font-sans": typography.fontSans,
-    "--font-heading": typography.fontHeading,
-    "--font-mono": typography.fontMono,
     "--base-font-size": `${typography.baseSizePx}px`,
     "--heading-scale": String(typography.headingScale),
     "--sociner-card-style": cardStyle,
     "--sociner-grid-density": gridDensity,
-  } as React.CSSProperties;
+  };
+
+  if (typography.fontSans && !typography.fontSans.startsWith("Inter")) {
+    vars["--font-sans"] = typography.fontSans;
+  }
+  if (typography.fontHeading && !typography.fontHeading.startsWith("Space Grotesk")) {
+    vars["--font-heading"] = typography.fontHeading;
+  }
+  if (typography.fontMono && !typography.fontMono.startsWith("JetBrains Mono")) {
+    vars["--font-mono"] = typography.fontMono;
+  }
+
+  return vars as React.CSSProperties;
 }
 
 /**

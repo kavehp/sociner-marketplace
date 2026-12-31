@@ -10,6 +10,7 @@ import {
 } from "./schema";
 import {
   DEFAULT_DESIGN_TOKENS,
+  GALLERY_WHITE_TOKENS,
   DEFAULT_PLATFORM_RULES,
   DEFAULT_NAVIGATION_MENUS,
   DEFAULT_PUCK_HOME_DATA,
@@ -23,21 +24,36 @@ async function seed() {
 
   console.log("Seeding Sociner database...");
 
-  // 1. Design Tokens
-  await db
-    .insert(designTokens)
-    .values({
-      name: DEFAULT_DESIGN_TOKENS.name,
-      isActive: true,
-      colorPalette: DEFAULT_DESIGN_TOKENS.colorPalette,
-      typography: DEFAULT_DESIGN_TOKENS.typography,
-      borderRadius: DEFAULT_DESIGN_TOKENS.borderRadius,
-      cardStyle: DEFAULT_DESIGN_TOKENS.cardStyle,
-      gridDensity: DEFAULT_DESIGN_TOKENS.gridDensity,
-      themePreset: DEFAULT_DESIGN_TOKENS.themePreset,
-      customCss: "",
-    })
-    .onConflictDoNothing();
+  // 1. Design Tokens ("Quiet Obsidian" active + "Gallery White" light preset)
+  await db.update(designTokens).set({ isActive: false });
+  for (const preset of [DEFAULT_DESIGN_TOKENS, GALLERY_WHITE_TOKENS]) {
+    await db
+      .insert(designTokens)
+      .values({
+        name: preset.name,
+        isActive: preset.isActive,
+        colorPalette: preset.colorPalette,
+        typography: preset.typography,
+        borderRadius: preset.borderRadius,
+        cardStyle: preset.cardStyle,
+        gridDensity: preset.gridDensity,
+        themePreset: preset.themePreset,
+        customCss: "",
+      })
+      .onConflictDoUpdate({
+        target: designTokens.name,
+        set: {
+          isActive: preset.isActive,
+          colorPalette: preset.colorPalette,
+          typography: preset.typography,
+          borderRadius: preset.borderRadius,
+          cardStyle: preset.cardStyle,
+          gridDensity: preset.gridDensity,
+          themePreset: preset.themePreset,
+          updatedAt: new Date(),
+        },
+      });
+  }
 
   // 2. Platform Rules
   await db
