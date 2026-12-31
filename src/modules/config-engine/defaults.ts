@@ -152,10 +152,10 @@ export const DEFAULT_PUCK_HOME_DATA = {
       type: "HeroSection",
       props: {
         id: "hero-1",
-        badge: "100% ON-CHAIN & CEX ESCROW",
-        title: "Design Contests Powered by Instant Crypto Escrow",
+        badge: "ESCROW LOCKED",
+        title: "Craft without borders. Value without waste.",
         subtitle:
-          "Launch trustless design bounties, discover top Web3 & brand designers, and settle split-pool prizes in USDT, ETH, BTC, TRON & BNB.",
+          "Launch trustless design bounties, discover independent brand & UI designers, and settle split-pool prizes in USDT, ETH, BTC, TRON & BNB.",
         primaryCtaLabel: "Launch a Contest",
         primaryCtaHref: "/contests/new",
         secondaryCtaLabel: "Explore Active Pools",

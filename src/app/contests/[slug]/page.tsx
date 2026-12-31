@@ -8,6 +8,8 @@ import { getAdminSession } from "@/modules/admin-control/auth";
 import { getContestSubmissions } from "@/modules/contests/queries";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { StatusBadge } from "@/components/brand/StatusBadge";
+import { CryptoMetric } from "@/components/brand/CryptoMetric";
 
 export const dynamic = "force-dynamic";
 
@@ -66,43 +68,29 @@ export default async function ContestDetailPage({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span
-                  className="rounded-full border px-2.5 py-0.5 font-semibold"
-                  style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
-                >
-                  {contest.status}
-                </span>
-                {contest.isBlind && (
-                  <span
-                    className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 opacity-80"
-                    style={{ borderColor: "var(--border)" }}
-                  >
-                    <EyeOff className="h-3 w-3" /> Blind Contest
-                  </span>
-                )}
+                <StatusBadge
+                  variant={contest.status === "ACTIVE" ? "escrow-locked" : "verified"}
+                  label={contest.status}
+                />
+                {contest.isBlind && <StatusBadge variant="blind" />}
                 {isSuperAdmin && (
-                  <span className="rounded-full border border-indigo-500/40 bg-indigo-500/10 px-2.5 py-0.5 font-semibold text-indigo-300">
-                    SUPER_ADMIN VIEW
-                  </span>
+                  <StatusBadge variant="verified" label="SUPER_ADMIN VIEW" />
                 )}
                 {isClient && (
-                  <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 font-semibold text-emerald-300">
-                    CONTEST HOST
-                  </span>
+                  <StatusBadge variant="verified" label="CONTEST HOST" />
                 )}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold">{contest.title}</h1>
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">{contest.title}</h1>
             </div>
 
-            <div className="text-left sm:text-right">
-              <div
-                className="inline-flex items-center gap-1.5 text-2xl font-extrabold"
-                style={{ color: "var(--accent)" }}
-              >
-                <Trophy className="h-6 w-6" />
-                {Number(contest.prizePoolAmount).toLocaleString()} {contest.tokenSymbol}
-              </div>
-              <div className="mt-1 text-xs opacity-70">
+            <div className="text-left sm:text-right space-y-1">
+              <CryptoMetric
+                type="amount"
+                value={Number(contest.prizePoolAmount).toLocaleString()}
+                unit={contest.tokenSymbol}
+                className="text-2xl"
+              />
+              <div className="font-tech text-xs text-[var(--muted-foreground)]">
                 Split: {contest.splitPoolConfig.firstPlacePercent}/
                 {contest.splitPoolConfig.secondPlacePercent}/
                 {contest.splitPoolConfig.thirdPlacePercent}%
